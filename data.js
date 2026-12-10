@@ -1,0 +1,130 @@
+/* BakeryTeIyzhak: everything brand-specific. Source: the bakery's Instagram (@bakery_telyzhak) and its ordering site
+   bakery.telyzhak.co.il, used with the owners' permission. Prices as listed there on 2026-12-10 (ILS, incl. VAT). */
+window.BRAND = {
+  id: "telyzhak",
+  order: "https://bakery.telyzhak.co.il/",
+  product: function (id) { return "https://bakery.telyzhak.co.il/product/" + id; },
+  phone: "09-7411110",
+  whatsapp: "972549942044",
+  whatsappShow: "054-994-2044",
+  email: "bakery@telyzhak.co.il",
+  instagram: "https://www.instagram.com/bakery_telyzhak/",
+  facebook: "https://www.facebook.com/bakerytelyzhak",
+  followers: "13K",
+  branches: [
+    { id: "telyzhak", maps: "הבייקרי של תל יצחק, חומה ומגדל 1, תל יצחק",
+      name: { he: "תל יצחק", en: "Tel Yitzhak", ru: "Тель-Ицхак", ar: "تل يتسحاق" },
+      address: { he: "חומה ומגדל 1, בכניסה לקיבוץ תל יצחק", en: "1 Homa uMigdal, at the entrance to Kibbutz Tel Yitzhak", ru: "Хома у-Мигдаль 1, у въезда в кибуц Тель-Ицхак", ar: "حوما وميغدال 1، عند مدخل كيبوتس تل يتسحاق" },
+      hours: [
+        { d: { he: "א׳, ב׳, ג׳, ו׳", en: "Sun, Mon, Tue, Fri", ru: "Вс, Пн, Вт, Пт", ar: "الأحد، الاثنين، الثلاثاء، الجمعة" }, h: "07:00–16:00" },
+        { d: { he: "ד׳, ה׳, שבת", en: "Wed, Thu, Sat", ru: "Ср, Чт, Сб", ar: "الأربعاء، الخميس، السبت" }, h: "07:00–17:00" }
+      ] },
+    { id: "havatzelet", maps: "הבייקרי של תל יצחק חבצלת השרון",
+      name: { he: "חבצלת השרון", en: "Havatzelet HaSharon", ru: "Хавацелет ха-Шарон", ar: "حفتسيليت هشارون" },
+      address: { he: "מושב חבצלת השרון", en: "Moshav Havatzelet HaSharon", ru: "мошав Хавацелет ха-Шарон", ar: "موشاف حفتسيليت هشارون" },
+      hours: [
+        { d: { he: "א׳–ה׳", en: "Sun–Thu", ru: "Вс–Чт", ar: "الأحد–الخميس" }, h: "06:00–19:00" },
+        { d: { he: "שישי", en: "Friday", ru: "Пятница", ar: "الجمعة" }, h: "06:00–16:00" },
+        { d: { he: "שבת", en: "Saturday", ru: "Суббота", ar: "السبت" }, h: "06:00–20:00" }
+      ] }
+  ]
+};
+
+/* The scroll film: one sufganiya after another (their real photos, colour-matched to one backdrop).
+   fx = particle recipe in app.js, s = visual scale so every pastry reads the same size, word = the big word behind it. */
+window.STORY = [
+  { key: "plain", id: "691444824a9c898d6243cb0f", price: 7, s: 1.32, fx: "sugar", tone: "#E2DBD0",
+    name: { he: "סופגנייה ריקה קלאסית", en: "Classic plain sufganiya", ru: "Классический пончик без начинки", ar: "سفغانية كلاسيكية سادة" },
+    word: { he: "אבקה", en: "SUGAR", ru: "САХАР", ar: "سكر" },
+    line: { he: "בצק שמרים אוורירי, טיגון זהוב ושלג של אבקת סוכר.", en: "Airy yeast dough, a golden fry and a snowfall of powdered sugar.", ru: "Воздушное дрожжевое тесто, золотистая обжарка и снег сахарной пудры.", ar: "عجينة خميرة هشة، قلي ذهبي وثلج من السكر الناعم." } },
+  { key: "jam", id: "691442fc4a9c898d6243c989", price: 8, s: 1.3, fx: "jam", tone: "#E6D8D0",
+    name: { he: "סופגניית ריבת תות קלאסית", en: "Classic strawberry jam", ru: "Классический с клубничным джемом", ar: "سفغانية مربى الفراولة الكلاسيكية" },
+    word: { he: "תות", en: "JAM", ru: "ДЖЕМ", ar: "فراولة" },
+    line: { he: "הקלאסיקה: ריבת תות בלב רך, כמו שצריך.", en: "The classic: strawberry jam in a soft heart, the way it should be.", ru: "Классика: клубничный джем в мягкой серединке.", ar: "الكلاسيكية: مربى الفراولة في قلب طري، كما يجب." } },
+  { key: "halav", id: "6914424a4a9c898d6243c898", price: 8, s: 1.28, fx: "caramel", tone: "#E4D7C8",
+    name: { he: "סופגניית ריבת חלב", en: "Dulce de leche", ru: "С варёной сгущёнкой", ar: "سفغانية دولسي دي ليتشي" },
+    word: { he: "ריבת חלב", en: "DULCE", ru: "СГУЩЁНКА", ar: "كراميل" },
+    line: { he: "ריבת חלב סמיכה מלמעלה ובפנים.", en: "Thick dulce de leche on top and inside.", ru: "Густая варёная сгущёнка сверху и внутри.", ar: "دولسي دي ليتشي كثيف في الأعلى وفي الداخل." } },
+  { key: "brulee", id: "691442d74a9c898d6243c984", price: 16, s: 0.98, fx: "brulee", tone: "#E6D9C2",
+    name: { he: "סופגניית קרם ברולה", en: "Crème brûlée sufganiya", ru: "Пончик крем-брюле", ar: "سفغانية كريم بروليه" },
+    word: { he: "ברולה", en: "BRÛLÉE", ru: "БРЮЛЕ", ar: "بروليه" },
+    line: { he: "קרם וניל וקרום סוכר שרוף שנשבר בביס.", en: "Vanilla cream under a burnt-sugar crust that cracks at first bite.", ru: "Ванильный крем под хрустящей карамельной корочкой.", ar: "كريمة فانيليا تحت قشرة سكر محروق تتكسر مع أول قضمة." } },
+  { key: "bday", id: "691443844a9c898d6243c9dc", price: 12, s: 1.06, fx: "sprinkles", tone: "#E8DCD3",
+    name: { he: "סופגניית יום הולדת", en: "Birthday sufganiya", ru: "Пончик «День рождения»", ar: "سفغانية عيد الميلاد" },
+    word: { he: "חגיגה", en: "PARTY", ru: "ПРАЗДНИК", ar: "احتفال" },
+    line: { he: "שוקולד, קצפת וסוכריות צבעוניות. כל יום הוא חג.", en: "Chocolate, cream and rainbow sprinkles. Every day is a party.", ru: "Шоколад, крем и цветная посыпка. Каждый день праздник.", ar: "شوكولاتة وكريمة ورشات ملونة. كل يوم عيد." } },
+  { key: "pistachio", id: "691441e54a9c898d6243c845", price: 18, s: 1.06, fx: "pistachio", tone: "#DEDCD2",
+    name: { he: "סופגניית פיסטוק פטל", en: "Pistachio & raspberry", ru: "Фисташка и малина", ar: "فستق وتوت العليق" },
+    word: { he: "פיסטוק", en: "PISTACHIO", ru: "ФИСТАШКА", ar: "فستق" },
+    line: { he: "קרם פיסטוק, פטל טרי ופירורי פיסטוק קלוי.", en: "Pistachio cream, fresh raspberries and toasted pistachio crumbs.", ru: "Фисташковый крем, свежая малина и жареная фисташка.", ar: "كريمة فستق، توت عليق طازج وفتات فستق محمص." } },
+  { key: "popcorn", id: "6af4238f51b5b6c1ad137c1e", price: 16, s: 1.04, fx: "popcorn", tone: "#E4DCCD",
+    name: { he: "סופגניית פופקורן קרמל מלוח", en: "Salted-caramel popcorn", ru: "Попкорн с солёной карамелью", ar: "فشار بالكراميل المملح" },
+    word: { he: "קרמל", en: "CARAMEL", ru: "КАРАМЕЛЬ", ar: "كراميل" },
+    line: { he: "קרם קרמל מלוח ופופקורן מקורמל מלמעלה.", en: "Salted-caramel cream crowned with caramel popcorn.", ru: "Крем из солёной карамели и карамельный попкорн сверху.", ar: "كريمة كراميل مملح يعلوها فشار مكرمل." } }
+];
+window.FINALE = { key: "box", id: "691444374a9c898d6243ca78", price: 200,
+  name: { he: "מארז מיקס 12 סופגניות ספיישל", en: "Special mix box · 12 sufganiyot", ru: "Специальный набор · 12 пончиков", ar: "علبة مشكلة خاصة · 12 سفغانية" } };
+
+/* curated menu (the full catalogue of 140+ items stays on their ordering site) */
+window.CATS = [
+  { id: "bread", name: { he: "מאפים ולחמים", en: "Breads & bakes", ru: "Хлеб и выпечка", ar: "مخبوزات وخبز" } },
+  { id: "deli", name: { he: "מעדניה וסלטים", en: "Deli & salads", ru: "Деликатесы и салаты", ar: "أطعمة جاهزة وسلطات" } },
+  { id: "cheese", name: { he: "גבינות ופסטות", en: "Cheese & pasta", ru: "Сыры и паста", ar: "أجبان ومعكرونة" } },
+  { id: "cakes", name: { he: "עוגות וקינוחים", en: "Cakes & desserts", ru: "Торты и десерты", ar: "كعك وحلويات" } },
+  { id: "cookies", name: { he: "עוגיות וקרקרים", en: "Cookies & crackers", ru: "Печенье и крекеры", ar: "بسكويت وكراكرز" } },
+  { id: "wine", name: { he: "משקאות ויין", en: "Drinks & wine", ru: "Напитки и вино", ar: "مشروبات ونبيذ" } },
+  { id: "pantry", name: { he: "מוצרי מזווה", en: "Pantry", ru: "Бакалея", ar: "مؤن" } }
+];
+const P = (cat, id, price, he, en, ru, ar, unit) => ({ cat, id, price, unit: unit || "", name: { he, en, ru, ar } });
+window.MENU = [
+  P("bread", "646565377a861980910cff80", 20, "חלה", "Challah", "Хала", "خبز الحلة"),
+  P("bread", "64655f497a861980910cff27", 27, "לחם דגנים", "Multigrain loaf", "Многозерновой хлеб", "خبز الحبوب"),
+  P("bread", "64655f937a861980910cff2e", 27, "לחם זיתים", "Olive loaf", "Хлеб с оливками", "خبز الزيتون"),
+  P("bread", "6a843904811a9c030cfa7560", 29, "לחם אגוזים וצימוקים", "Walnut & raisin loaf", "Хлеб с орехами и изюмом", "خبز الجوز والزبيب"),
+  P("bread", "69b94018985e3aa0046aa180", 18, "בגט צרפתי", "French baguette", "Французский багет", "باغيت فرنسي"),
+  P("bread", "64674b017a861980910d3251", 35, "פוקצ'ה אנטיפסטי", "Antipasti focaccia", "Фокачча с антипасти", "فوكاتشا أنتيباستي"),
+  P("bread", "64673add7a861980910d3041", 39, "בורקס לוינסקי", "Levinsky bourekas", "Бурекас «Левински»", "بوريكاس ليفينسكي"),
+  P("bread", "69bc6d9d46b082ff0362c9b5", 45, "מארז 3 בורקס פילו גבינה", "3 cheese filo bourekas", "3 бурекаса из фило с сыром", "3 بوريكاس فيلو بالجبن"),
+  P("bread", "69bc6c1246b082ff0362c99c", 89, "מארז מיני קיש", "Mini quiche box", "Набор мини-киш", "علبة ميني كيش"),
+  P("bread", "6465633e7a861980910cff62", 89, "קיש פטריות", "Mushroom quiche", "Киш с грибами", "كيش الفطر"),
+  P("bread", "646561517a861980910cff53", 65, "קובנה", "Kubaneh", "Кубане", "كوبانه"),
+  P("bread", "665840afbba41b173822500e", 54, "מארז בורקיטס קפוא", "Frozen bourekitas box", "Замороженные буррекитас", "علبة بوريكيتاس مجمدة"),
+  P("deli", "6467371b7a861980910d2fe2", 17, "חמאת עשבי תיבול", "Herb butter", "Масло с травами", "زبدة بالأعشاب"),
+  P("deli", "69bbdeece8e0beaeab88efb2", 26, "גבינת שמנת טבעית", "Natural cream cheese", "Натуральный сливочный сыр", "جبنة كريمية طبيعية"),
+  P("deli", "64663d477a861980910d15cc", 56, "סלמון מעושן", "Smoked salmon", "Копчёный лосось", "سلمون مدخن"),
+  P("deli", "6b100335015bcea26d809a72", 224, "גרבלקס סלמון מעושן + שמנת", "Salmon gravlax & cream", "Гравлакс из лосося со сметаной", "غرافلاكس سلمون مع قشدة", "400g"),
+  P("deli", "64655b527a861980910cfe96", 159, "סלט יווני גדול", "Large Greek salad", "Большой греческий салат", "سلطة يونانية كبيرة"),
+  P("deli", "69bc252346b082ff03629aef", 159, "סלט לה שוק גדול", "Large market salad", "Большой салат «Ле шук»", "سلطة السوق الكبيرة"),
+  P("deli", "665476848b9d3cc0f2c7a53e", 28, "חציל קוסמוי", "Kosmoi aubergine", "Баклажан «Космой»", "باذنجان كوسموي", "250g"),
+  P("deli", "646734337a861980910d2f8b", 28, "לאבנה סומק", "Labneh with sumac", "Лабане с сумахом", "لبنة بالسماق"),
+  P("cheese", "64663e767a861980910d163e", 25, "מוצרלה פרסקה", "Fresh mozzarella", "Свежая моцарелла", "موتزاريلا طازجة"),
+  P("cheese", "64674dbe7a861980910d33e2", 34, "גאודה עיזים צעירה", "Young goat gouda", "Молодая козья гауда", "غاودا ماعز طرية", "220g"),
+  P("cheese", "646751d47a861980910d3472", 40, "גבינת אולד אמסטרדם", "Old Amsterdam cheese", "Сыр Old Amsterdam", "جبنة أولد أمستردام", "220g"),
+  P("cheese", "6a05818a84c7e59065c1f0c9", 48, "רביולי גבינות", "Cheese ravioli", "Равиоли с сыром", "رافيولي بالأجبان", "400g"),
+  P("cheese", "6a05843884c7e59065c1f241", 59, "ארנצ'יני פטריות", "Mushroom arancini", "Аранчини с грибами", "أرانشيني بالفطر"),
+  P("cheese", "6a0583f684c7e59065c1f23a", 35, "ניוקי", "Gnocchi", "Ньокки", "نيوكي"),
+  P("cheese", "64673a5a7a861980910d303a", 220, "מגש גבינות גדול", "Large cheese platter", "Большое сырное ассорти", "صينية أجبان كبيرة"),
+  P("cakes", "6465e9757a861980910d0c0d", 56, "קראנץ שוקולד", "Chocolate crunch", "Шоколадный кранч", "كرانش الشوكولاتة"),
+  P("cakes", "6465ea7f7a861980910d0c1b", 56, "קראנץ קינמון", "Cinnamon crunch", "Коричный кранч", "كرانش القرفة"),
+  P("cakes", "646610ef7a861980910d1025", 65, "פאי מרנג לימון", "Lemon meringue pie", "Лимонный пирог с меренгой", "فطيرة الليمون بالميرينغ"),
+  P("cakes", "64662e717a861980910d1319", 65, "פס עוגת גבינה אפויה", "Baked cheesecake bar", "Запечённый чизкейк", "تشيز كيك مخبوز"),
+  P("cakes", "646637ed7a861980910d147e", 70, "פס בראוניז", "Brownie bar", "Брауни", "براونيز"),
+  P("cakes", "64beda3e2477f42da956ff5c", 65, "עוגת ביסקוויטים פס", "Biscuit cake", "Торт из печенья", "كعكة البسكويت"),
+  P("cakes", "646567477a861980910cffc3", 52, "בלינצ'ס מסקרפונה ודובדבני אמרנה", "Mascarpone & amarena blintzes", "Блинчики с маскарпоне и амареной", "بلينتشيس ماسكاربوني وكرز أمارينا", "×5"),
+  P("cookies", "66587024bba41b17382278ac", 42, "עוגיות אלפחורס", "Alfajores", "Альфахорес", "ألفاخوريس"),
+  P("cookies", "665870cbbba41b17382278ba", 42, "עוגיות מתפוצצות שוקולד", "Chocolate crinkles", "Шоколадное печенье с трещинками", "بسكويت الشوكولاتة المتشقق"),
+  P("cookies", "69b5c797985e3aa004680ce5", 42, "עוגיות חמאה צרפתית", "French butter cookies", "Французское масляное печенье", "بسكويت الزبدة الفرنسي"),
+  P("cookies", "69b5d6cd985e3aa0046822e3", 42, "עוגיות ביסקוטי שקדים", "Almond biscotti", "Миндальное бискотти", "بسكوتي اللوز"),
+  P("cookies", "6a057a0084c7e59065c1e9f6", 39, "קרקר גרעינים ספייסי", "Spicy seed cracker", "Острые крекеры с семечками", "كراكرز البذور الحار"),
+  P("cookies", "64b97366a0fc9dc223238f4d", 34, "גרנולה", "Granola", "Гранола", "غرانولا"),
+  P("wine", "646749dd7a861980910d3214", 60, "מדבר שרדונה", "Midbar Chardonnay", "Мидбар Шардоне", "ميدبار شاردونيه"),
+  P("wine", "646749377a861980910d31ff", 60, "מדבר רוזה", "Midbar Rosé", "Мидбар Розе", "ميدبار روزيه"),
+  P("wine", "646751f77a861980910d3479", 60, "מדבר קברנה סובניון", "Midbar Cabernet Sauvignon", "Мидбар Каберне Совиньон", "ميدبار كابيرنيه سوفينيون"),
+  P("wine", "6a843cec811a9c030cfa7d6c", 75, "סנגרייה", "Sangria", "Сангрия", "سانغريا"),
+  P("pantry", "6a84318f811a9c030cfa709f", 42, "ממרח פיסטוק", "Pistachio spread", "Фисташковая паста", "كريمة الفستق"),
+  P("pantry", "6a843eac811a9c030cfa8545", 70, "פח שמן זית", "Olive oil tin", "Оливковое масло в жестянке", "علبة زيت زيتون"),
+  P("pantry", "6a8596b7811a9c030cfcad39", 36, "פתיתי מלח ים מלדון", "Maldon sea salt flakes", "Морская соль Maldon", "رقائق ملح مالدون", "250g"),
+  P("pantry", "6a8440c8811a9c030cfa85ae", 49, "מחית פטריות כמהין", "Truffle mushroom paste", "Грибная паста с трюфелем", "معجون الفطر بالكمأة")
+];
+
+window.IG = ["ig16", "ig12", "ig13", "ig17", "ig22", "ig18", "ig20"];
