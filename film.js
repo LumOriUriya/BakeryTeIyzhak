@@ -60,20 +60,17 @@
       for (var d = 1; d < N; d++) { if (frames[i - d]) return frames[i - d]; if (frames[i + d]) return frames[i + d]; }
       return null;
     }
-    var lastF = -1;
-    function cover(im, a) {
+    function cover(im) {
       var iw = im.naturalWidth, ih = im.naturalHeight, s = Math.max(cv.width / iw, cv.height / ih), dw = iw * s, dh = ih * s;
-      cx.globalAlpha = a; cx.drawImage(im, (cv.width - dw) / 2, (cv.height - dh) / 2, dw, dh); cx.globalAlpha = 1;
+      cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = "high";
+      cx.drawImage(im, (cv.width - dw) / 2, (cv.height - dh) / 2, dw, dh);
     }
-    // draws the two frames around the exact scroll position and dissolves between them, so the scrub flows instead of stepping
+    // one sharp frame at a time (no blending: mixing two frames looks soft)
     function draw(p) {
-      var f = clamp(p * (N - 1), 0, N - 1), i0 = Math.floor(f), i1 = Math.min(N - 1, i0 + 1), a = f - i0;
-      var A = nearest(i0); if (!A) return;
-      var exact = frames[i0] && frames[i1];
-      if (exact && lastIdx >= 0 && Math.abs(f - lastF) < 0.004) return;
-      lastF = f; lastIdx = exact ? i0 : -1;
-      cover(A, 1);
-      if (a > 0.02 && frames[i1] && i1 !== i0) cover(frames[i1], a);
+      var idx = clamp(Math.round(p * (N - 1)), 0, N - 1), im = nearest(idx);
+      if (!im || (idx === lastIdx && frames[idx])) return;
+      lastIdx = frames[idx] ? idx : -1;
+      cover(im);
     }
     function progress() {
       var r = sec.getBoundingClientRect(), span = r.height - innerHeight;
