@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-motion="on" data-root="{{R}}" data-style="{{S}}">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>הבייקרי של תל יצחק</title>
+<meta name="description" content="" />
+<meta name="theme-color" content="#F3EDE3" />
+{{PRELOAD}}<link rel="icon" href="{{R}}img/favicon.png" />
+<link rel="stylesheet" href="{{R}}fonts/index.css" />
+<link rel="stylesheet" href="{{R}}styles.css" />
+<script src="{{R}}i18n.js"></script>
+<script src="{{R}}boot.js"></script>
+<script src="{{R}}data.js" defer></script>
+<script src="{{R}}app.js" defer></script>
+{{FILMJS}}
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip">דלג לתוכן</a>
+
+<header class="top" id="top">
+  <a class="brand" href="#main" aria-label="הבייקרי של תל יצחק" data-ta="aria-label:heroTitle">
+    <img src="{{R}}img/logo.png" alt="" width="440" height="319" />
+  </a>
+  <nav aria-label="ניווט ראשי" data-ta="aria-label:navLabel">
+    <ul class="nav">
+      <li><a href="#{{ANCHOR}}" data-t="{{NAVKEY}}"></a></li>
+      <li><a href="#menu" data-t="nMenu">תפריט</a></li>
+      <li><a href="#about" data-t="nAbout">הסיפור</a></li>
+      <li><a href="#visit" data-t="nVisit">סניפים</a></li>
+    </ul>
+  </nav>
+  <div class="tools">
+    <div class="pick">
+      <button type="button" class="pick-btn" id="pickBtn" aria-expanded="false" aria-controls="pickMenu"><span class="pick-l" data-t="styleLabel">סגנון</span> <b data-t="{{NAVKEY}}"></b><i aria-hidden="true"></i></button>
+      <ul class="pick-menu" id="pickMenu" hidden>
+{{PICKS}}
+      </ul>
+    </div>
+    <label class="sr" for="lang" data-t="lang">שפה</label>
+    <select id="lang" class="lang"></select>
+    <button type="button" class="motion" id="motion" aria-pressed="false"><span class="motion-ico" aria-hidden="true"></span><span class="sr" id="motionLabel" data-t="motionOff">עצירת אנימציה</span></button>
+    <a class="btn btn-ink order-top ext" href="https://bakery.telyzhak.co.il/" target="_blank" rel="noopener"><span data-t="order">להזמנה</span></a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+{{HERO}}  <section id="about" class="about" aria-labelledby="aboutTitle">
+    <div class="about-media" aria-hidden="true">
+      <img class="m1" src="{{R}}img/ig/ig22.jpg" alt="" loading="lazy" width="360" height="640" />
+      <img class="m2" src="{{R}}img/ig/ig17.jpg" alt="" loading="lazy" width="360" height="640" />
+    </div>
+    <div class="about-text">
+      <p class="kicker" lang="en" dir="ltr" aria-hidden="true">OUR STORY</p>
+      <h2 id="aboutTitle" data-t="aboutTitle"></h2>
+      <p data-t="about1"></p>
+      <p data-t="about2"></p>
+      <p data-t="about3"></p>
+      <ul class="stats">
+        <li><b id="sFollow">13K</b><span data-t="statFollow"></span></li>
+        <li><b>2</b><span data-t="statBranches"></span></li>
+        <li><b>2017</b><span data-t="statYear"></span></li>
+        <li><b><span class="ltr" dir="ltr">140+</span></b><span data-t="statItems"></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="menu" class="menu" aria-labelledby="menuTitle">
+    <div class="sec-head">
+      <p class="kicker" lang="en" dir="ltr" aria-hidden="true">THE MENU</p>
+      <h2 id="menuTitle" data-t="menuTitle"></h2>
+      <p class="sub" data-t="menuSub"></p>
+    </div>
+    <div class="tabs" role="group" aria-label="קטגוריות" data-ta="aria-label:tabsLabel" id="tabs"></div>
+    <p class="deal" id="deal" hidden data-t="cookieDeal"></p>
+    <ul class="grid" id="grid"></ul>
+    <p class="vat" data-t="vat"></p>
+    <p class="center"><a class="btn btn-ink ext" href="https://bakery.telyzhak.co.il/" target="_blank" rel="noopener"><span data-t="allMenu"></span></a></p>
+  </section>
+
+  <section id="visit" class="visit" aria-labelledby="visitTitle">
+    <div class="sec-head">
+      <p class="kicker" lang="en" dir="ltr" aria-hidden="true">COME VISIT</p>
+      <h2 id="visitTitle" data-t="visitTitle"></h2>
+    </div>
+    <div class="branches" id="branches"></div>
+  </section>
+
+  <section id="insta" class="insta" aria-labelledby="igTitle">
+    <div class="sec-head">
+      <p class="kicker" lang="en" dir="ltr">@bakery_telyzhak</p>
+      <h2 id="igTitle" data-t="igTitle"></h2>
+    </div>
+    <ul class="ig" id="ig"></ul>
+    <p class="center"><a class="btn btn-ink ext" href="https://www.instagram.com/bakery_telyzhak/" target="_blank" rel="noopener"><span data-t="igCta"></span></a></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-grid">
+    <div>
+      <img class="foot-logo" src="{{R}}img/logo.png" alt="" width="440" height="319" />
+    </div>
+    <div>
+      <h2 data-t="footContact"></h2>
+      <ul class="foot-list" id="footContact"></ul>
+    </div>
+    <div>
+      <h2 data-t="footFollow"></h2>
+      <ul class="foot-list">
+        <li><a class="ext" href="https://www.instagram.com/bakery_telyzhak/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a class="ext" href="https://www.facebook.com/bakerytelyzhak" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a class="ext" href="https://bakery.telyzhak.co.il/" target="_blank" rel="noopener">bakery.telyzhak.co.il</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="legal"><span id="year"></span> © <span data-t="rights"></span> · <a href="{{R}}accessibility.html" class="keep-lang" data-t="footA11y"></a> · <a href="{{R}}credits.html" class="keep-lang" data-t="footCredits"></a> · <span data-t="footCredit"></span></p>
+</footer>
+</body>
+</html>

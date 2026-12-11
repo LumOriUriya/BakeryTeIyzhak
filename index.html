@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl" data-motion="on">
+<html lang="he" dir="rtl" data-motion="on" data-root="" data-style="coffee">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -27,14 +27,22 @@
   </a>
   <nav aria-label="ניווט ראשי" data-ta="aria-label:navLabel">
     <ul class="nav">
-      <li><a href="#coffee" data-t="nCoffee">קפה</a></li>
-      <li><a href="#croissant" data-t="nCroissant">קרואסון</a></li>
+      <li><a href="#film" data-t="nCoffee"></a></li>
       <li><a href="#menu" data-t="nMenu">תפריט</a></li>
       <li><a href="#about" data-t="nAbout">הסיפור</a></li>
       <li><a href="#visit" data-t="nVisit">סניפים</a></li>
     </ul>
   </nav>
   <div class="tools">
+    <div class="pick">
+      <button type="button" class="pick-btn" id="pickBtn" aria-expanded="false" aria-controls="pickMenu"><span class="pick-l" data-t="styleLabel">סגנון</span> <b data-t="nCoffee"></b><i aria-hidden="true"></i></button>
+      <ul class="pick-menu" id="pickMenu" hidden>
+        <li><a class="keep-lang" href="Supgania/" data-t="nStory"></a></li>
+        <li><a class="keep-lang" href="Coffee/" data-t="nCoffee" aria-current="page"></a></li>
+        <li><a class="keep-lang" href="Croissant/" data-t="nCroissant"></a></li>
+        <li><a class="keep-lang" href="Breakfast/" data-t="nBreakfast"></a></li>
+      </ul>
+    </div>
     <label class="sr" for="lang" data-t="lang">שפה</label>
     <select id="lang" class="lang"></select>
     <button type="button" class="motion" id="motion" aria-pressed="false"><span class="motion-ico" aria-hidden="true"></span><span class="sr" id="motionLabel" data-t="motionOff">עצירת אנימציה</span></button>
@@ -44,15 +52,14 @@
 
 <main id="main" tabindex="-1">
 
-  <!-- scroll films: real 4K footage, scrubbed by the scroll (film.js) -->
-  <section id="coffee" class="film" data-film="coffee" aria-labelledby="heroTitle">
+  <!-- scroll film: real 4K footage, scrubbed by the scroll (film.js) -->
+  <section id="film" class="film" data-film="coffee" aria-labelledby="heroTitle">
     <div class="film-stage">
       <canvas class="film-cv" aria-hidden="true"></canvas>
       <div class="film-scrim" aria-hidden="true"></div>
-      <p class="film-word" aria-hidden="true"></p>
       <div class="film-intro">
         <img class="film-logo" src="img/logo.png" alt="" width="440" height="319" />
-        <p class="kicker" data-t="heroKicker">EST. 2017 · קיבוץ תל יצחק</p>
+        <p class="kicker" data-t="heroKicker">EST. 2017</p>
         <h1 id="heroTitle" data-t="heroTitle">הבייקרי של תל יצחק</h1>
         <p class="lead" data-t="heroSub"></p>
         <p class="cue" aria-hidden="true"><span data-t="scroll">גללו למטה</span><i></i></p>
@@ -63,19 +70,6 @@
       <p class="film-load" aria-hidden="true"><i></i></p>
     </div>
     <div class="film-flat"><h2></h2><ol></ol></div>
-  </section>
-
-  <section id="croissant" class="film" data-film="croissant" aria-labelledby="croissantTitle">
-    <div class="film-stage">
-      <canvas class="film-cv" aria-hidden="true"></canvas>
-      <div class="film-scrim" aria-hidden="true"></div>
-      <p class="film-word" aria-hidden="true"></p>
-      <div class="film-panel" aria-hidden="true"><p class="fp-idx"></p><p class="fp-name"></p><p class="fp-line"></p></div>
-      <ol class="film-steps"></ol>
-      <div class="film-cta"><a class="btn btn-light ext"><span class="fc-t"></span></a></div>
-      <p class="film-load" aria-hidden="true"><i></i></p>
-    </div>
-    <div class="film-flat"><h2 id="croissantTitle"></h2><ol></ol></div>
   </section>
 
   <section id="about" class="about" aria-labelledby="aboutTitle">

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl" data-motion="on">
+<html lang="he" dir="rtl" data-motion="on" data-root="../" data-style="breakfast">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -9,31 +9,40 @@
 <title>הבייקרי של תל יצחק</title>
 <meta name="description" content="" />
 <meta name="theme-color" content="#F3EDE3" />
-<link rel="icon" href="img/favicon.png" />
-<link rel="preload" href="img/story/plain.jpg" as="image" />
-<link rel="stylesheet" href="fonts/index.css" />
-<link rel="stylesheet" href="styles.css" />
-<script src="i18n.js"></script>
-<script src="boot.js"></script>
-<script src="data.js" defer></script>
-<script src="app.js" defer></script>
+<link rel="icon" href="../img/favicon.png" />
+<link rel="stylesheet" href="../fonts/index.css" />
+<link rel="stylesheet" href="../styles.css" />
+<script src="../i18n.js"></script>
+<script src="../boot.js"></script>
+<script src="../data.js" defer></script>
+<script src="../app.js" defer></script>
+<script src="../film.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main" data-t="skip">דלג לתוכן</a>
 
 <header class="top" id="top">
   <a class="brand" href="#main" aria-label="הבייקרי של תל יצחק" data-ta="aria-label:heroTitle">
-    <img src="img/logo.png" alt="" width="440" height="319" />
+    <img src="../img/logo.png" alt="" width="440" height="319" />
   </a>
   <nav aria-label="ניווט ראשי" data-ta="aria-label:navLabel">
     <ul class="nav">
-      <li><a href="#story" data-t="nStory">הסופגניות</a></li>
+      <li><a href="#film" data-t="nBreakfast"></a></li>
       <li><a href="#menu" data-t="nMenu">תפריט</a></li>
       <li><a href="#about" data-t="nAbout">הסיפור</a></li>
       <li><a href="#visit" data-t="nVisit">סניפים</a></li>
     </ul>
   </nav>
   <div class="tools">
+    <div class="pick">
+      <button type="button" class="pick-btn" id="pickBtn" aria-expanded="false" aria-controls="pickMenu"><span class="pick-l" data-t="styleLabel">סגנון</span> <b data-t="nBreakfast"></b><i aria-hidden="true"></i></button>
+      <ul class="pick-menu" id="pickMenu" hidden>
+        <li><a class="keep-lang" href="../Supgania/" data-t="nStory"></a></li>
+        <li><a class="keep-lang" href="../Coffee/" data-t="nCoffee"></a></li>
+        <li><a class="keep-lang" href="../Croissant/" data-t="nCroissant"></a></li>
+        <li><a class="keep-lang" href="../Breakfast/" data-t="nBreakfast" aria-current="page"></a></li>
+      </ul>
+    </div>
     <label class="sr" for="lang" data-t="lang">שפה</label>
     <select id="lang" class="lang"></select>
     <button type="button" class="motion" id="motion" aria-pressed="false"><span class="motion-ico" aria-hidden="true"></span><span class="sr" id="motionLabel" data-t="motionOff">עצירת אנימציה</span></button>
@@ -43,51 +52,30 @@
 
 <main id="main" tabindex="-1">
 
-  <!-- the scroll film -->
-  <section id="story" class="story" aria-labelledby="heroTitle">
-    <div class="stage" id="stage">
-      <canvas id="fx" aria-hidden="true"></canvas>
-      <div class="word" aria-hidden="true"><span class="word-o" id="wordO"></span><span class="word-f" id="wordF"></span></div>
-      <div class="plate" id="plate" aria-hidden="true"></div>
-
-      <div class="intro" id="intro">
-        <img class="intro-logo" src="img/logo.png" alt="" width="440" height="319" />
-        <p class="kicker" data-t="heroKicker">EST. 2017 · קיבוץ תל יצחק</p>
+  <!-- scroll film: real 4K footage, scrubbed by the scroll (film.js) -->
+  <section id="film" class="film" data-film="breakfast" aria-labelledby="heroTitle">
+    <div class="film-stage">
+      <canvas class="film-cv" aria-hidden="true"></canvas>
+      <div class="film-scrim" aria-hidden="true"></div>
+      <div class="film-intro">
+        <img class="film-logo" src="../img/logo.png" alt="" width="440" height="319" />
+        <p class="kicker" data-t="heroKicker">EST. 2017</p>
         <h1 id="heroTitle" data-t="heroTitle">הבייקרי של תל יצחק</h1>
         <p class="lead" data-t="heroSub"></p>
         <p class="cue" aria-hidden="true"><span data-t="scroll">גללו למטה</span><i></i></p>
       </div>
-
-      <div class="panel" id="panel" aria-hidden="true">
-        <p class="kicker"><span data-t="storyKicker"></span> · <span id="pIdx"></span></p>
-        <p class="p-name" id="pName"></p>
-        <p class="p-line" id="pLine"></p>
-        <p class="p-price"><span id="pPrice"></span> <small data-t="each"></small></p>
-      </div>
-      <p class="story-title" id="storyTitle" aria-hidden="true"><span data-t="storyTitle"></span><small data-t="storyHint"></small></p>
-
-      <div class="finale" id="finale" aria-hidden="true">
-        <p class="kicker" data-t="finaleTitle"></p>
-        <p class="f-name" id="fName"></p>
-        <p class="p-price" id="fPrice"></p>
-      </div>
-      <ol class="dots" id="dots" aria-hidden="true"></ol>
-      <div class="story-cta">
-        <a class="btn btn-ink ext" id="storyCta" href="https://bakery.telyzhak.co.il/" target="_blank" rel="noopener"><span id="storyCtaText" data-t="orderLong"></span></a>
-      </div>
+      <div class="film-panel" aria-hidden="true"><p class="fp-idx"></p><p class="fp-name"></p><p class="fp-line"></p></div>
+      <ol class="film-steps"></ol>
+      <div class="film-cta"><a class="btn btn-light"><span class="fc-t"></span></a></div>
+      <p class="film-load" aria-hidden="true"><i></i></p>
     </div>
-
-    <!-- the same content as a plain list: for screen readers, and shown when motion is off -->
-    <div class="flat" id="flat">
-      <h2 class="flat-title" data-t="storyListLabel">הסופגניות שלנו</h2>
-      <ul class="flat-list" id="flatList"></ul>
-    </div>
+    <div class="film-flat"><h2></h2><ol></ol></div>
   </section>
 
   <section id="about" class="about" aria-labelledby="aboutTitle">
     <div class="about-media" aria-hidden="true">
-      <img class="m1" src="img/ig/ig22.jpg" alt="" loading="lazy" width="360" height="640" />
-      <img class="m2" src="img/ig/ig17.jpg" alt="" loading="lazy" width="360" height="640" />
+      <img class="m1" src="../img/ig/ig22.jpg" alt="" loading="lazy" width="360" height="640" />
+      <img class="m2" src="../img/ig/ig17.jpg" alt="" loading="lazy" width="360" height="640" />
     </div>
     <div class="about-text">
       <p class="kicker" lang="en" dir="ltr" aria-hidden="true">OUR STORY</p>
@@ -138,7 +126,7 @@
 <footer class="foot">
   <div class="foot-grid">
     <div>
-      <img class="foot-logo" src="img/logo.png" alt="" width="440" height="319" />
+      <img class="foot-logo" src="../img/logo.png" alt="" width="440" height="319" />
     </div>
     <div>
       <h2 data-t="footContact"></h2>
@@ -153,7 +141,7 @@
       </ul>
     </div>
   </div>
-  <p class="legal"><span id="year"></span> © <span data-t="rights"></span> · <a href="accessibility.html" class="keep-lang" data-t="footA11y"></a> · <span data-t="footCredit"></span></p>
+  <p class="legal"><span id="year"></span> © <span data-t="rights"></span> · <a href="../accessibility.html" class="keep-lang" data-t="footA11y"></a> · <a href="../credits.html" class="keep-lang" data-t="footCredits"></a> · <span data-t="footCredit"></span></p>
 </footer>
 </body>
 </html>

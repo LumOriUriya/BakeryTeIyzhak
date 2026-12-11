@@ -4,7 +4,7 @@
    With motion off (or reduced motion) the film becomes a list of chapters with a still frame each. */
 (function () {
   "use strict";
-  var H = document.documentElement, films = [];
+  var H = document.documentElement, films = [], ROOT = H.getAttribute("data-root") || "";
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
   var ss = function (a, b, v) { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); };
@@ -25,7 +25,7 @@
     var me = { sec: sec, tick: tick, resize: resize, render: render, wake: function () { want = true; load(); } };
 
     function pickSet() { return innerWidth / innerHeight < 0.9 ? "m" : "d"; }
-    function src(i) { return "film/" + id + "/" + set + "/" + pad(i + 1) + ".webp"; }
+    function src(i) { return ROOT + "film/" + id + "/" + set + "/" + pad(i + 1) + ".webp"; }
     function load() {
       var s = pickSet();
       if (!want || s === set) return;
@@ -60,12 +60,20 @@
       for (var d = 1; d < N; d++) { if (frames[i - d]) return frames[i - d]; if (frames[i + d]) return frames[i + d]; }
       return null;
     }
-    function draw(p) {
-      var idx = clamp(Math.round(p * (N - 1)), 0, N - 1), im = nearest(idx);
-      if (!im || (idx === lastIdx && frames[idx])) return;
-      lastIdx = frames[idx] ? idx : -1;
+    var lastF = -1;
+    function cover(im, a) {
       var iw = im.naturalWidth, ih = im.naturalHeight, s = Math.max(cv.width / iw, cv.height / ih), dw = iw * s, dh = ih * s;
-      cx.drawImage(im, (cv.width - dw) / 2, (cv.height - dh) / 2, dw, dh);
+      cx.globalAlpha = a; cx.drawImage(im, (cv.width - dw) / 2, (cv.height - dh) / 2, dw, dh); cx.globalAlpha = 1;
+    }
+    // draws the two frames around the exact scroll position and dissolves between them, so the scrub flows instead of stepping
+    function draw(p) {
+      var f = clamp(p * (N - 1), 0, N - 1), i0 = Math.floor(f), i1 = Math.min(N - 1, i0 + 1), a = f - i0;
+      var A = nearest(i0); if (!A) return;
+      var exact = frames[i0] && frames[i1];
+      if (exact && lastIdx >= 0 && Math.abs(f - lastF) < 0.004) return;
+      lastF = f; lastIdx = exact ? i0 : -1;
+      cover(A, 1);
+      if (a > 0.02 && frames[i1] && i1 !== i0) cover(frames[i1], a);
     }
     function progress() {
       var r = sec.getBoundingClientRect(), span = r.height - innerHeight;
@@ -84,27 +92,28 @@
       var c = chapterAt(pS), C = F.chapters[c], u = clamp((pS - C.from) / (C.to - C.from), 0, 1);
       if (c !== active) { active = c; setChapter(); }
       var showIntro = F.intro && c === 0;
-      var po = showIntro ? 0 : ss(0.04, 0.2, u) * (c === F.chapters.length - 1 ? 1 : 1 - ss(0.82, 0.97, u));
+      var last = c === F.chapters.length - 1;
+      var po = (showIntro ? ss(0.52, 0.66, u) : ss(0.04, 0.2, u)) * (last ? 1 : 1 - ss(0.84, 0.97, u));
       panel.style.opacity = po.toFixed(3);
-      panel.style.transform = "translate3d(0," + ((1 - po) * 26).toFixed(1) + "px,0)";
+      panel.style.transform = "translate3d(0," + ((1 - po) * 18).toFixed(1) + "px,0)";
+      Array.prototype.forEach.call(steps.querySelectorAll("i"), function (bar, k) { var Ck = F.chapters[k]; bar.style.transform = "scaleX(" + clamp((pS - Ck.from) / (Ck.to - Ck.from), 0, 1).toFixed(4) + ")"; });
       var wo = ss(0, 0.18, u) * (c === F.chapters.length - 1 ? 1 : 1 - ss(0.85, 1, u));
       if (showIntro) wo *= ss(0.6, 0.9, u);
-      word.style.opacity = (wo * 0.9).toFixed(3);
-      word.style.transform = "translate3d(" + ((u - 0.5) * (H.dir === "rtl" ? 6 : -6)).toFixed(2) + "vw,0,0) scale(" + (1.06 - u * 0.06).toFixed(4) + ")";
+      if (word) word.style.opacity = (wo * 0.9).toFixed(3);
+      if (word) word.style.transform = "translate3d(" + ((u - 0.5) * (H.dir === "rtl" ? 6 : -6)).toFixed(2) + "vw,0,0) scale(" + (1.06 - u * 0.06).toFixed(4) + ")";
       if (intro) {
-        var io = showIntro ? ss(0.25, 0.85, u) : 1;
+        var io = showIntro ? ss(0.12, 0.45, u) : 1;
         intro.style.opacity = (1 - io).toFixed(3);
         intro.style.transform = "translate3d(0," + (-io * 8).toFixed(2) + "vh,0)";
         intro.style.pointerEvents = io > 0.5 ? "none" : "";
       }
       cta.classList.toggle("on", c === F.chapters.length - 1 && u > 0.35);
-      cta.style.bottom = mob.matches ? (panel.offsetHeight + 30) + "px" : "";
       return Math.abs(p - pS) > 0.0002 || lastIdx < 0;
     }
     function setChapter() {
       var C = F.chapters[active];
-      word.textContent = tr(C.word);
-      $(".fp-idx", panel).textContent = String(active + 1).padStart(2, "0") + " / " + String(F.chapters.length).padStart(2, "0");
+      if (word) word.textContent = tr(C.word);
+      $(".fp-idx", panel).textContent = String(active + 1).padStart(2, "0") + " \u2014 " + String(F.chapters.length).padStart(2, "0");
       $(".fp-name", panel).textContent = tr(C.name);
       $(".fp-line", panel).textContent = tr(C.line);
       Array.prototype.forEach.call(steps.querySelectorAll("button"), function (b, k) {
@@ -120,7 +129,7 @@
       // chapter buttons (real controls), the flat list, and texts in the current language
       steps.innerHTML = "";
       F.chapters.forEach(function (C, k) {
-        var b = el("button", { type: "button" }, [el("span", { "class": "st-n", "aria-hidden": "true", text: String(k + 1).padStart(2, "0") }), el("span", { "class": "st-t", text: tr(C.name) })]);
+        var b = el("button", { type: "button" }, [el("span", { "class": "st-bar", "aria-hidden": "true" }, [el("i")]), el("span", { "class": "st-t", text: tr(C.name) })]);
         b.addEventListener("click", function () { jump(k); });
         steps.appendChild(el("li", {}, [b]));
       });
@@ -128,7 +137,7 @@
       var list = $(".film-flat ol", sec); list.innerHTML = "";
       F.chapters.forEach(function (C) {
         list.appendChild(el("li", {}, [
-          el("img", { src: "film/" + id + "/d/" + pad(C.still) + ".webp", alt: "", loading: "lazy", width: "3840", height: "2160" }),
+          el("img", { src: ROOT + "film/" + id + "/d/" + pad(C.still) + ".webp", alt: "", loading: "lazy", width: "3840", height: "2160" }),
           el("h3", { text: tr(C.name) }), el("p", { text: tr(C.line) })
         ]));
       });
@@ -141,7 +150,6 @@
     return me;
   }
 
-  var mob = matchMedia("(max-width: 760px), (max-aspect-ratio: 9/10)");
   var running = false;
   function loop() {
     if (!motionOn()) { running = false; return; }

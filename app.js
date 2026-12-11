@@ -5,6 +5,7 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var lang = H.lang;
   var isHome = !!$("#menu"), hasStory = !!$("#story");
+  var ROOT = H.getAttribute("data-root") || "";
   var nf = function (n) { return new Intl.NumberFormat(lang === "ar" ? "en-US" : lang, { maximumFractionDigits: 0 }).format(n); };
   var money = window.btMoney = function (n) { return lang === "he" || lang === "ar" ? nf(n) + " ₪" : "₪" + nf(n); };
   var el = function (tag, attrs, kids) {
@@ -84,7 +85,7 @@
         el("span", { "class": "go", "aria-hidden": "true", text: t("cardCta") })
       ]);
       var li = el("li", { "class": "card rv" }, [
-        el("div", { "class": "ph" }, [el("img", { src: "img/menu/" + p.id + ".jpg", alt: "", loading: "lazy", width: "600", height: "600" })]),
+        el("div", { "class": "ph" }, [el("img", { src: ROOT + "img/menu/" + p.id + ".jpg", alt: "", loading: "lazy", width: "600", height: "600" })]),
         el("h3", {}, [a]), meta
       ]);
       grid.appendChild(li);
@@ -116,7 +117,7 @@
     var u = $("#ig"); if (!u) return; u.innerHTML = "";
     IG.forEach(function (f) {
       u.appendChild(el("li", { "class": "rv" }, [el("a", { href: B.instagram, target: "_blank", rel: "noopener" }, [
-        el("img", { src: "img/ig/" + f + ".jpg", alt: t("igAlt") + " " + t("newTab"), loading: "lazy", width: "360", height: "560" })
+        el("img", { src: ROOT + "img/ig/" + f + ".jpg", alt: t("igAlt") + " " + t("newTab"), loading: "lazy", width: "360", height: "560" })
       ])]));
     });
   }
@@ -132,7 +133,7 @@
     STORY.concat([FINALE]).forEach(function (s) {
       var a = el("a", { href: B.product(s.id), target: "_blank", rel: "noopener" }, [document.createTextNode(t("cardCta")), el("span", { "class": "sr", text: " · " + tr(s.name) + " " + t("newTab") })]);
       u.appendChild(el("li", {}, [
-        el("img", { src: "img/story/" + s.key + ".jpg", alt: "", loading: "lazy", width: "800", height: "800" }),
+        el("img", { src: ROOT + "img/story/" + s.key + ".jpg", alt: "", loading: "lazy", width: "800", height: "800" }),
         el("h3", { text: tr(s.name) }),
         s.line ? el("p", { text: tr(s.line) }) : null,
         el("p", {}, [el("b", { text: money(s.price) }), document.createTextNode(" · "), a])
@@ -158,7 +159,7 @@
     story = $("#story"); stage = $("#stage"); plate = $("#plate"); cv = $("#fx"); cx = cv.getContext("2d");
     N = STORY.length; L = (T1 - T0) / N;
     STORY.concat([FINALE]).forEach(function (s, i) {
-      var im = el("img", { src: "img/story/" + s.key + ".jpg", alt: "", "class": s.key, width: "800", height: "800", decoding: "async" });
+      var im = el("img", { src: ROOT + "img/story/" + s.key + ".jpg", alt: "", "class": s.key, width: "800", height: "800", decoding: "async" });
       if (i > 1) im.loading = "lazy";
       plate.appendChild(im); imgs.push(im);
     });
@@ -381,10 +382,20 @@
   }
   function setupLangOptions() { var s = $("#lang"); if (s) s.value = lang; }
 
+  // style picker in the header: a button that opens the list of style sub-sites
+  function setupPick() {
+    var b = $("#pickBtn"), m = $("#pickMenu"); if (!b || !m) return;
+    function set(open) { b.setAttribute("aria-expanded", open ? "true" : "false"); m.hidden = !open; }
+    b.addEventListener("click", function (e) { e.stopPropagation(); set(m.hidden); if (!m.hidden) { var a = m.querySelector("a"); if (a) a.focus(); } });
+    document.addEventListener("click", function (e) { if (!m.hidden && !m.contains(e.target)) set(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !m.hidden) { set(false); b.focus(); } });
+    m.addEventListener("focusout", function (e) { if (!m.hidden && e.relatedTarget && !m.contains(e.relatedTarget) && e.relatedTarget !== b) set(false); });
+  }
   function init() {
     setupLang(); setupMotion();
     if (hasStory) setupStory();
     setupHeader();
+    setupPick();
     render();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();

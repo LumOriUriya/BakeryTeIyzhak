@@ -1,0 +1,41 @@
+  <!-- the scroll film -->
+  <section id="story" class="story" aria-labelledby="heroTitle">
+    <div class="stage" id="stage">
+      <canvas id="fx" aria-hidden="true"></canvas>
+      <div class="word" aria-hidden="true"><span class="word-o" id="wordO"></span><span class="word-f" id="wordF"></span></div>
+      <div class="plate" id="plate" aria-hidden="true"></div>
+
+      <div class="intro" id="intro">
+        <img class="intro-logo" src="img/logo.png" alt="" width="440" height="319" />
+        <p class="kicker" data-t="heroKicker">EST. 2017 · קיבוץ תל יצחק</p>
+        <h1 id="heroTitle" data-t="heroTitle">הבייקרי של תל יצחק</h1>
+        <p class="lead" data-t="heroSub"></p>
+        <p class="cue" aria-hidden="true"><span data-t="scroll">גללו למטה</span><i></i></p>
+      </div>
+
+      <div class="panel" id="panel" aria-hidden="true">
+        <p class="kicker"><span data-t="storyKicker"></span> · <span id="pIdx"></span></p>
+        <p class="p-name" id="pName"></p>
+        <p class="p-line" id="pLine"></p>
+        <p class="p-price"><span id="pPrice"></span> <small data-t="each"></small></p>
+      </div>
+      <p class="story-title" id="storyTitle" aria-hidden="true"><span data-t="storyTitle"></span><small data-t="storyHint"></small></p>
+
+      <div class="finale" id="finale" aria-hidden="true">
+        <p class="kicker" data-t="finaleTitle"></p>
+        <p class="f-name" id="fName"></p>
+        <p class="p-price" id="fPrice"></p>
+      </div>
+      <ol class="dots" id="dots" aria-hidden="true"></ol>
+      <div class="story-cta">
+        <a class="btn btn-ink ext" id="storyCta" href="https://bakery.telyzhak.co.il/" target="_blank" rel="noopener"><span id="storyCtaText" data-t="orderLong"></span></a>
+      </div>
+    </div>
+
+    <!-- the same content as a plain list: for screen readers, and shown when motion is off -->
+    <div class="flat" id="flat">
+      <h2 class="flat-title" data-t="storyListLabel">הסופגניות שלנו</h2>
+      <ul class="flat-list" id="flatList"></ul>
+    </div>
+  </section>
+
