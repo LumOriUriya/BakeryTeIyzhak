@@ -4,9 +4,9 @@
   var H = document.documentElement, B = window.BRAND, $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var lang = H.lang;
-  var isHome = !!$("#story");
+  var isHome = !!$("#menu"), hasStory = !!$("#story");
   var nf = function (n) { return new Intl.NumberFormat(lang === "ar" ? "en-US" : lang, { maximumFractionDigits: 0 }).format(n); };
-  var money = function (n) { return lang === "he" || lang === "ar" ? nf(n) + " ₪" : "₪" + nf(n); };
+  var money = window.btMoney = function (n) { return lang === "he" || lang === "ar" ? nf(n) + " ₪" : "₪" + nf(n); };
   var el = function (tag, attrs, kids) {
     var e = document.createElement(tag);
     for (var k in attrs || {}) { if (k === "text") e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); }
@@ -58,6 +58,7 @@
       H.setAttribute("data-motion", m);
       try { localStorage.setItem("siteMotion", m); } catch (e) {}
       motionLabel(); syncFlat(); if (m === "on") kick(); else stillFrame();
+      document.dispatchEvent(new CustomEvent("bt:motion", { detail: { on: m === "on" } }));
     });
   }
 
@@ -362,6 +363,7 @@
   /* ---------- header ---------- */
   function setupHeader() {
     var h = $("#top"); if (!h) return;
+    if (!hasStory) { h.classList.add("solid"); return; }
     var on = function () { h.classList.toggle("solid", scrollY > 40 && (!story || story.getBoundingClientRect().bottom < 80 || !motionOn())); };
     addEventListener("scroll", on, { passive: true }); on();
   }
@@ -373,6 +375,7 @@
       idx = -2; if (motionOn()) kick();
     }
     setupLangOptions();
+    document.dispatchEvent(new CustomEvent("bt:render", { detail: { lang: lang } }));
     $$(".sec-head, .about-text, .about-media").forEach(function (n) { n.classList.add("rv"); });
     reveal();
   }
@@ -380,7 +383,7 @@
 
   function init() {
     setupLang(); setupMotion();
-    if (isHome) setupStory();
+    if (hasStory) setupStory();
     setupHeader();
     render();
   }

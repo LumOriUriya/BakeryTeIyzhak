@@ -128,3 +128,51 @@ window.MENU = [
 ];
 
 window.IG = ["ig16", "ig12", "ig13", "ig17", "ig22", "ig18", "ig20"];
+
+/* Scroll films: real 4K 16:9 footage (Pexels / Mixkit free licences, see credits.html), cut into frames:
+   film/<id>/d/NNN.webp = 3840x2160 desktop, film/<id>/m/NNN.webp = 1080x1920 vertical crop of the same 4K master.
+   Chapters: [from, to] = share of the film's scroll. */
+window.FILMS = {
+  coffee: { frames: 210, intro: true,
+    title: { he: "ככה נולד קפה", en: "How a coffee is born", ru: "Как рождается кофе", ar: "هكذا تولد القهوة" },
+    chapters: [
+      { from: 0, to: 0.148, still: 20,
+        word: { he: "ניחוח", en: "AROMA", ru: "АРОМАТ", ar: "رائحة" },
+        name: { he: "ניחוח", en: "Aroma", ru: "Аромат", ar: "الرائحة" },
+        line: { he: "זה מתחיל בריח. אדים עולים מהמכונה, ועוד לפני הלגימה הראשונה כבר מרגישים בבית.", en: "It starts with the scent. Steam rises from the machine, and before the first sip you already feel at home.", ru: "Всё начинается с запаха. Над машиной поднимается пар, и ещё до первого глотка вы как дома.", ar: "يبدأ الأمر بالرائحة. يتصاعد البخار من الآلة، وقبل الرشفة الأولى تشعر أنك في بيتك." } },
+      { from: 0.148, to: 0.51, still: 70,
+        word: { he: "חלב", en: "MILK", ru: "МОЛОКО", ar: "حليب" },
+        name: { he: "קפה וחלב", en: "Coffee & milk", ru: "Кофе и молоко", ar: "قهوة وحليب" },
+        line: { he: "חלב נמזג לאט לתוך קפה שחור ועמוק, עד שהקרמה מתחילה לזוז.", en: "Milk poured slowly into deep black coffee, until the crema starts to move.", ru: "Молоко медленно льётся в глубокий чёрный кофе, пока крема не начинает двигаться.", ar: "يُسكب الحليب ببطء في قهوة سوداء عميقة، حتى تبدأ الكريما بالحركة." } },
+      { from: 0.51, to: 0.696, still: 125,
+        word: { he: "מערבולת", en: "SWIRL", ru: "ВИХРЬ", ar: "دوامة" },
+        name: { he: "רגע הקסם", en: "The magic moment", ru: "Волшебный момент", ar: "لحظة السحر" },
+        line: { he: "החלב פוגש את הקפה ומצייר בתוך הכוס. כל כוס יוצאת קצת אחרת.", en: "Milk meets coffee and paints inside the glass. No two cups come out the same.", ru: "Молоко встречается с кофе и рисует в стакане. Каждая чашка немного другая.", ar: "يلتقي الحليب بالقهوة ويرسم داخل الكوب. كل كوب يخرج مختلفًا قليلًا." } },
+      { from: 0.696, to: 1, still: 205,
+        word: { he: "קרח", en: "ICE", ru: "ЛЁД", ar: "ثلج" },
+        name: { he: "ויש גם קר", en: "And there's iced", ru: "А ещё холодный", ar: "وهناك أيضًا المثلجة" },
+        line: { he: "כוס, קוביות קרח וקפה שנשפך עליהן. בדיוק מה שצריך בצהריים בגינה.", en: "A glass, ice cubes and coffee poured over them. Just right for noon in the garden.", ru: "Стакан, кубики льда и кофе поверх них. То, что нужно в полдень в саду.", ar: "كوب ومكعبات ثلج وقهوة تُسكب فوقها. تمامًا ما تحتاجه ظهرًا في الحديقة." } }
+    ],
+    cta: { href: "#visit", key: "filmVisit" } },
+  croissant: { frames: 238,
+    title: { he: "ככה נולד קרואסון", en: "How a croissant is born", ru: "Как рождается круассан", ar: "هكذا يولد الكرواسون" },
+    chapters: [
+      { from: 0, to: 0.2, still: 30,
+        word: { he: "בצק", en: "DOUGH", ru: "ТЕСТО", ar: "عجين" },
+        name: { he: "הכול מתחיל בבצק", en: "It all starts with dough", ru: "Всё начинается с теста", ar: "كل شيء يبدأ بالعجين" },
+        line: { he: "קמח, חמאה, מים ושמרים, וידיים שלא ממהרות.", en: "Flour, butter, water and yeast, and hands that take their time.", ru: "Мука, масло, вода и дрожжи, и руки, которые не спешат.", ar: "طحين وزبدة وماء وخميرة، وأيدٍ لا تستعجل." } },
+      { from: 0.2, to: 0.48, still: 95,
+        word: { he: "סהר", en: "CRESCENT", ru: "ПОЛУМЕСЯЦ", ar: "هلال" },
+        name: { he: "מגלגלים ומברישים", en: "Rolled and brushed", ru: "Скручиваем и смазываем", ar: "لفّ ودهن" },
+        line: { he: "משולש בצק מתגלגל לסהר, ומקבל הברשה עדינה בשביל הברק.", en: "A triangle of dough rolls into a crescent and gets a gentle brush for the shine.", ru: "Треугольник теста сворачивается в полумесяц и получает лёгкую смазку для блеска.", ar: "مثلث العجين يُلف على شكل هلال ويُدهن برفق ليلمع." } },
+      { from: 0.48, to: 0.7, still: 150,
+        word: { he: "זהב", en: "GOLDEN", ru: "ЗОЛОТО", ar: "ذهبي" },
+        name: { he: "קרום זהוב", en: "A golden crust", ru: "Золотая корочка", ar: "قشرة ذهبية" },
+        line: { he: "התנור עושה את שלו: קרום פריך, מבריק, וריח של חמאה בכל החדר.", en: "The oven does its part: a crisp, glossy crust and the smell of butter everywhere.", ru: "Печь делает своё: хрустящая блестящая корочка и запах масла повсюду.", ar: "يقوم الفرن بدوره: قشرة مقرمشة لامعة ورائحة زبدة في كل مكان." } },
+      { from: 0.7, to: 1, still: 225,
+        word: { he: "שכבות", en: "LAYERS", ru: "СЛОИ", ar: "طبقات" },
+        name: { he: "שוברים ושומעים", en: "Break it and listen", ru: "Разломите и услышите", ar: "اكسره واستمع" },
+        line: { he: "בפנים מחכות השכבות. בוויטרינה שלנו: קרואסון חמאה, קרואסון שקדים ופן או שוקולד.", en: "The layers wait inside. In our vitrine: butter croissant, almond croissant and pain au chocolat.", ru: "Внутри ждут слои. На нашей витрине: круассан с маслом, миндальный круассан и пэн-о-шоколя.", ar: "الطبقات تنتظر في الداخل. في واجهتنا: كرواسون بالزبدة، كرواسون باللوز وبان أو شوكولا." } }
+    ],
+    cta: { href: "https://bakery.telyzhak.co.il/", key: "filmOrder", ext: true } }
+};
