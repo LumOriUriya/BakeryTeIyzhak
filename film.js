@@ -1,4 +1,5 @@
 /* Scroll films: real 4K footage cut into frames, scrubbed by the scroll on a canvas.
+   Video films (FILMS[id].video): one video with sound; each chapter plays its own time range (t0..t1) when the scroll reaches it.
    Each <section class="film" data-film="id"> gets a sticky stage: canvas, big word, chapter panel, chapter buttons.
    Desktop loads film/<id>/d (3840x2160), phones load film/<id>/m (1080x1920, cropped from the same 4K master).
    With motion off (or reduced motion) the film becomes a list of chapters with a still frame each. */
@@ -23,10 +24,50 @@
     var word = $(".film-word", sec), panel = $(".film-panel", sec), steps = $(".film-steps", sec), cta = $(".film-cta", sec), bar = $(".film-load i", sec), intro = $(".film-intro", sec);
     var set = null, frames = [], loaded = 0, want = false, W = 0, Hh = 0, DPR = 1, pS = -1, lastIdx = -1, active = -2;
     var me = { sec: sec, tick: tick, resize: resize, render: render, wake: function () { want = true; load(); } };
+    // video films (the client's own clips, with sound): each chapter plays its part of one video in real time
+    var vid = null, vChap = -1, sound = null;
+    if (F.video) {
+      sec.classList.add("is-video");
+      vid = el("video", { "class": "film-vid", playsinline: "", muted: "", preload: "metadata", "aria-hidden": "true", poster: ROOT + "film/" + id + "/d/" + pad(F.chapters[0].still) + ".webp" });
+      vid.muted = true; vid.src = ROOT + F.video;
+      if (F.vx != null) vid.style.objectPosition = (F.vx * 100) + "% 50%";
+      stage.insertBefore(vid, cv);
+      sound = el("button", { type: "button", "class": "film-sound", "aria-pressed": "false" }, [el("i", { "aria-hidden": "true" }), el("span")]);
+      stage.appendChild(sound);
+      sound.addEventListener("click", function () {
+        vid.muted = !vid.muted; soundLabel();
+        if (!vid.muted && vid.paused && vChap >= 0 && vid.currentTime < F.chapters[vChap].t1 - 0.1) vid.play().catch(function () {});
+      });
+      vid.addEventListener("timeupdate", vtime);
+      vid.addEventListener("canplaythrough", function () { sec.classList.add("ready"); });
+    }
+    function soundLabel() {
+      if (!sound) return;
+      sound.setAttribute("aria-pressed", vid.muted ? "false" : "true");
+      $("span", sound).textContent = t(vid.muted ? "soundOn" : "soundOff");
+      sound.classList.toggle("on", !vid.muted);
+    }
+    function vtime() {
+      if (vChap < 0) return;
+      var C = F.chapters[vChap], tt = vid.currentTime;
+      if (tt >= C.t1 - 0.06 && !vid.paused) vid.pause();
+      Array.prototype.forEach.call(steps.querySelectorAll("i"), function (bar, k) {
+        var Ck = F.chapters[k], f = k < vChap ? 1 : k > vChap ? 0 : clamp((tt - Ck.t0) / (Ck.t1 - Ck.t0), 0, 1);
+        bar.style.transform = "scaleX(" + f.toFixed(4) + ")";
+      });
+    }
+    function vplay(c, ok) {
+      if (!ok) { if (vChap !== -1) { vChap = -1; vid.pause(); try { vid.currentTime = F.chapters[0].t0; } catch (e) {} } return; }
+      if (vChap === c) return;
+      vChap = c; vid.preload = "auto";
+      try { vid.currentTime = F.chapters[c].t0; } catch (e) {}
+      vid.play().catch(function () {});
+    }
 
     function pickSet() { return innerWidth / innerHeight < 0.9 ? "m" : "d"; }
     function src(i) { return ROOT + "film/" + id + "/" + set + "/" + pad(i + 1) + ".webp"; }
     function load() {
+      if (vid) { if (want) vid.preload = "auto"; return; }
       var s = pickSet();
       if (!want || s === set) return;
       set = s; frames = new Array(N); loaded = 0; lastIdx = -1;
@@ -80,20 +121,20 @@
 
     function tick() {
       var r = sec.getBoundingClientRect();
-      if (r.bottom < -50 || r.top > innerHeight + 50) return false;
+      if (r.bottom < -50 || r.top > innerHeight + 50) { if (vid && vChap !== -1) { vChap = -1; vid.pause(); } return false; }
       var p = progress();
       if (pS < 0) pS = p;
       pS += (p - pS) * 0.16;
       if (Math.abs(p - pS) < 0.0002) pS = p;
-      draw(pS);
       var c = chapterAt(pS), C = F.chapters[c], u = clamp((pS - C.from) / (C.to - C.from), 0, 1);
+      if (vid) vplay(c, !(F.intro && c === 0 && u < 0.45)); else draw(pS);
       if (c !== active) { active = c; setChapter(); }
       var showIntro = F.intro && c === 0;
       var last = c === F.chapters.length - 1;
       var po = (showIntro ? ss(0.52, 0.66, u) : ss(0.04, 0.2, u)) * (last ? 1 : 1 - ss(0.84, 0.97, u));
       panel.style.opacity = po.toFixed(3);
       panel.style.transform = "translate3d(0," + ((1 - po) * 18).toFixed(1) + "px,0)";
-      Array.prototype.forEach.call(steps.querySelectorAll("i"), function (bar, k) { var Ck = F.chapters[k]; bar.style.transform = "scaleX(" + clamp((pS - Ck.from) / (Ck.to - Ck.from), 0, 1).toFixed(4) + ")"; });
+      if (!vid) Array.prototype.forEach.call(steps.querySelectorAll("i"), function (bar, k) { var Ck = F.chapters[k]; bar.style.transform = "scaleX(" + clamp((pS - Ck.from) / (Ck.to - Ck.from), 0, 1).toFixed(4) + ")"; });
       var wo = ss(0, 0.18, u) * (c === F.chapters.length - 1 ? 1 : 1 - ss(0.85, 1, u));
       if (showIntro) wo *= ss(0.6, 0.9, u);
       if (word) word.style.opacity = (wo * 0.9).toFixed(3);
@@ -105,7 +146,7 @@
         intro.style.pointerEvents = io > 0.5 ? "none" : "";
       }
       cta.classList.toggle("on", c === F.chapters.length - 1 && u > 0.35);
-      return Math.abs(p - pS) > 0.0002 || lastIdx < 0;
+      return Math.abs(p - pS) > 0.0002 || (!vid && lastIdx < 0);
     }
     function setChapter() {
       var C = F.chapters[active];
@@ -141,7 +182,15 @@
       $(".film-flat h2", sec).textContent = tr(F.title);
       var a = $("a", cta); a.href = F.cta.href; $(".fc-t", a).textContent = t(F.cta.key);
       if (F.cta.ext) { a.target = "_blank"; a.rel = "noopener"; }
-      if (intro) intro.style.backgroundImage = motionOn() ? "" : 'url("film/' + id + '/d/' + pad(F.chapters[0].still) + '.webp")';
+      if (intro) intro.style.backgroundImage = motionOn() ? "" : 'url("' + ROOT + 'film/' + id + '/d/' + pad(F.chapters[0].still) + '.webp")';
+      if (vid) {
+        // motion off: a normal player with controls (sound plays when the visitor presses play)
+        var off = !motionOn();
+        vid.controls = off; vid.setAttribute("aria-hidden", off ? "false" : "true");
+        if (off) { vChap = -1; vid.pause(); vid.muted = false; vid.setAttribute("aria-label", tr(F.title)); vid.preload = "metadata"; }
+        else vid.muted = sound.getAttribute("aria-pressed") !== "true";
+        soundLabel();
+      }
       active = -2; lastIdx = -1;
     }
     return me;

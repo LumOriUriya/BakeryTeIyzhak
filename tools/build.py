@@ -8,6 +8,7 @@ DEFAULT = "coffee"
 STYLES = [
     {"id": "sufganiya", "folder": "Supgania", "nav": "nStory"},
     {"id": "coffee", "folder": "Coffee", "nav": "nCoffee"},
+    {"id": "matcha", "folder": "Matcha", "nav": "nMatcha"},
     {"id": "croissant", "folder": "Croissant", "nav": "nCroissant"},
     {"id": "breakfast", "folder": "Breakfast", "nav": "nBreakfast"},
 ]
