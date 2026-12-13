@@ -292,16 +292,13 @@ html[dir="rtl"] .pick-menu a[aria-current] { box-shadow: inset -3px 0 0 var(--in
   .pick-menu { position: fixed; top: calc(var(--hdr) + 4px); left: 12px; right: 12px; min-width: 0; }
 }
 
-/* ===== video films (the client's own clips, with sound) ===== */
-.film[data-film="matcha"] { height: 700vh; }
-.film.is-video .film-cv { display: none; }
-.film-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: #0e0c0a; }
+/* ===== films with sound ===== */
+.film[data-film="matcha"] { height: 900vh; }
 .film-sound { position: absolute; z-index: 6; top: calc(var(--hdr) + 18px); inset-inline-end: clamp(22px, 6vw, 110px); display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(255,255,255,.8); background: rgba(14,12,10,.45); color: #fff; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 .film-sound:hover { background: rgba(14,12,10,.7); }
 .film-sound.on { background: #fff; color: var(--ink); }
 .film-sound i { width: 14px; height: 12px; background: currentColor; clip-path: polygon(0 30%, 35% 30%, 75% 0, 75% 100%, 35% 70%, 0 70%); }
-@media (max-width: 760px), (max-aspect-ratio: 9/10) { .film-sound { top: calc(var(--hdr) + 14px); inset-inline-end: 14px; min-height: 44px; padding: 0 16px; font-size: 13px; } .film.is-video .film-cta { top: calc(var(--hdr) + 72px); } }
-html[data-motion="off"] .film.is-video .film-vid { position: relative; inset: auto; order: 1; width: min(1280px, 100%); height: auto; aspect-ratio: 16 / 9; margin: 40px auto 0; object-fit: contain; }
+@media (max-width: 760px), (max-aspect-ratio: 9/10) { .film-sound { top: calc(var(--hdr) + 14px); inset-inline-end: 14px; min-height: 44px; padding: 0 16px; font-size: 13px; } .film[data-film="matcha"] .film-cta { top: calc(var(--hdr) + 72px); } }
 html[data-motion="off"] .film-sound { display: none; }
-.film.is-video .btn-light { background: rgba(14,12,10,.55); }
-.film.is-video .btn-light:hover { background: #fff; color: var(--ink); }
+.film[data-film="matcha"] .btn-light { background: rgba(14,12,10,.55); }
+.film[data-film="matcha"] .btn-light:hover { background: #fff; color: var(--ink); }
