@@ -152,11 +152,21 @@
       var target = scrollY + r.top + span * (C.from + (C.to - C.from) * (F.intro && k === 0 ? 0.9 : 0.45));
       scrollTo({ top: target, behavior: motionOn() ? "smooth" : "auto" });
     }
+    // a stage line like "Whipped by *steam*": the word between stars gets the film's accent colour
+    function tagEl(C) {
+      var txt = tr(C.tag || C.name), span = el("span", { "class": "st-t" });
+      txt.split(/(\*[^*]+\*)/).forEach(function (part) {
+        if (!part) return;
+        if (part.charAt(0) === "*") span.appendChild(el("em", { text: part.slice(1, -1) })); else span.appendChild(document.createTextNode(part));
+      });
+      return span;
+    }
     function render() {
+      if (F.accent) sec.style.setProperty("--accent", F.accent);
       // chapter buttons (real controls), the flat list, and texts in the current language
       steps.innerHTML = "";
       F.chapters.forEach(function (C, k) {
-        var b = el("button", { type: "button" }, [el("span", { "class": "st-bar", "aria-hidden": "true" }, [el("i")]), el("span", { "class": "st-t", text: tr(C.name) })]);
+        var b = el("button", { type: "button" }, [tagEl(C), el("span", { "class": "st-bar", "aria-hidden": "true" }, [el("i")])]);
         b.addEventListener("click", function () { jump(k); });
         steps.appendChild(el("li", {}, [b]));
       });

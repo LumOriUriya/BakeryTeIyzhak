@@ -220,8 +220,9 @@ html[data-motion="on"] .rv.in { opacity: 1; transform: none; }
 .film-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 /* soft vignette and a gentle bottom gradient so the text reads */
 .film-scrim { position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(ellipse 125% 95% at 50% 45%, transparent 62%, rgba(8,6,4,.4) 100%), linear-gradient(180deg, rgba(8,6,4,.35) 0, transparent 22%, transparent 58%, rgba(8,6,4,.78) 100%); }
+  background: linear-gradient(var(--side-dir, 90deg), rgba(8,6,4,.55) 0, rgba(8,6,4,.18) 38%, transparent 58%), radial-gradient(ellipse 125% 95% at 50% 45%, transparent 62%, rgba(8,6,4,.4) 100%), linear-gradient(180deg, rgba(8,6,4,.35) 0, transparent 22%, transparent 58%, rgba(8,6,4,.78) 100%); }
 .film-word { display: none; }
+html[dir="rtl"] .film-scrim { --side-dir: 270deg; }
 .film-intro { position: absolute; z-index: 4; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: var(--hdr) 20px 60px; background: radial-gradient(ellipse at center, rgba(8,6,4,.5), rgba(8,6,4,.15) 75%); will-change: opacity, transform; }
 .film-logo { width: min(300px, 60vw); height: auto; margin-bottom: 22px; filter: brightness(0) invert(1); }
 .film-intro .kicker { color: rgba(255,255,255,.85); letter-spacing: .32em; font-weight: 500; }
@@ -229,18 +230,21 @@ html[data-motion="on"] .rv.in { opacity: 1; transform: none; }
 .film-intro .lead { font-size: clamp(16px, 1.4vw, 19px); font-weight: 300; max-width: 30em; margin: 0; color: rgba(255,255,255,.88); }
 .film-intro .cue { color: rgba(255,255,255,.85); font-weight: 500; }
 .film-intro .cue i { background: linear-gradient(#fff, transparent); }
-.film-panel { position: absolute; z-index: 3; inset-inline-start: clamp(22px, 6vw, 110px); bottom: clamp(96px, 15vh, 150px); max-width: 520px; opacity: 0; will-change: opacity, transform; text-shadow: 0 1px 18px rgba(0,0,0,.45); }
+.film-panel { position: absolute; z-index: 3; inset-inline-start: clamp(22px, 6vw, 110px); bottom: clamp(40px, 9vh, 90px); max-width: 440px; opacity: 0; will-change: opacity, transform; text-shadow: 0 1px 18px rgba(0,0,0,.45); }
 .fp-idx { margin: 0 0 14px; font-size: 12px; letter-spacing: .32em; font-weight: 500; color: rgba(255,255,255,.8); direction: ltr; text-align: start; unicode-bidi: plaintext; }
 .fp-name { margin: 0 0 10px; font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 3.6vw, 58px); line-height: 1.05; letter-spacing: -.01em; }
 .fp-line { margin: 0; font-size: clamp(15px, 1.15vw, 17px); font-weight: 300; line-height: 1.7; color: rgba(255,255,255,.9); max-width: 34em; }
-/* chapter rail: thin lines that fill as you scroll; each one is a button that jumps to its chapter */
-.film-steps { position: absolute; z-index: 5; left: clamp(22px, 6vw, 110px); right: clamp(22px, 6vw, 110px); bottom: clamp(28px, 5vh, 52px); list-style: none; margin: 0; padding: 0; display: flex; gap: clamp(10px, 1.6vw, 24px); }
-.film-steps li { flex: 1; }
-.film-steps button { width: 100%; display: flex; flex-direction: column; align-items: stretch; gap: 10px; min-height: 44px; padding: 8px 0 0; background: none; color: rgba(255,255,255,.62); border: 0; font: inherit; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; text-align: start; cursor: pointer; transition: color .3s; }
-.film-steps button:hover, .film-steps button[aria-current] { color: #fff; }
-.st-bar { display: block; height: 1px; background: rgba(255,255,255,.28); overflow: hidden; }
-.st-bar i { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left; }
+/* stage list (Scroll Transformation): the film's stages as short lines, the current one lit, one word in the accent colour; each line is a button that jumps to its stage */
+.film-steps { position: absolute; z-index: 5; inset-inline-start: clamp(22px, 6vw, 110px); top: 46%; transform: translateY(-50%); width: min(470px, 42vw); list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.film-steps button { width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-height: 44px; padding: 6px 0; background: none; color: #fff; border: 0; font-family: var(--serif); font-size: clamp(22px, 2.3vw, 36px); font-weight: 400; line-height: 1.15; text-align: start; cursor: pointer; opacity: .42; transition: opacity .45s, transform .45s; text-shadow: 0 1px 18px rgba(0,0,0,.5); }
+.film-steps button:hover { opacity: .75; }
+.film-steps button[aria-current] { opacity: 1; }
+.film-steps em { font-style: normal; color: var(--accent, var(--lemon)); }
+.st-bar { display: block; width: 100%; height: 1px; background: rgba(255,255,255,.22); overflow: hidden; visibility: hidden; }
+.film-steps button[aria-current] .st-bar { visibility: visible; }
+.st-bar i { display: block; height: 100%; background: var(--accent, #fff); transform: scaleX(0); transform-origin: left; }
 html[dir="rtl"] .st-bar i { transform-origin: right; }
+.fp-idx, .fp-name { display: none; }
 .film-stage :focus-visible { outline-color: #fff; box-shadow: 0 0 0 6px rgba(0,0,0,.6); }
 .film-cta { position: absolute; z-index: 6; inset-inline-end: clamp(22px, 6vw, 110px); bottom: clamp(104px, 15.5vh, 156px); opacity: 0; pointer-events: none; transform: translateY(10px); transition: opacity .6s, transform .6s; }
 .film-cta.on, .film-cta:focus-within { opacity: 1; pointer-events: auto; transform: none; }
@@ -251,10 +255,10 @@ html[dir="rtl"] .st-bar i { transform-origin: right; }
 .film.ready .film-load { opacity: 0; }
 .film-flat { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 760px), (max-aspect-ratio: 9/10) {
-  .film-panel { left: 22px; right: 22px; bottom: 96px; max-width: none; }
-  .fp-name { font-size: 34px; }
-  .film-steps { left: 22px; right: 22px; bottom: 22px; gap: 8px; }
-  .film-steps button { font-size: 10px; letter-spacing: .08em; }
+  .film-panel { left: 22px; right: 22px; bottom: 20px; max-width: none; }
+  .fp-line { font-size: 14px; line-height: 1.55; }
+  .film-steps { left: 22px; right: 22px; top: auto; bottom: 96px; transform: none; width: auto; gap: 0; }
+  .film-steps button { font-size: 21px; min-height: 40px; padding: 3px 0; gap: 4px; }
   .film-cta { left: 0; right: 0; bottom: auto; top: calc(var(--hdr) + 24px); text-align: center; transform: none; }
 }
 html[data-motion="off"] .film { height: auto; background: var(--paper); color: var(--ink); }
