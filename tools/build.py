@@ -56,7 +56,7 @@ def page(style, R):
         filmjs, anchor = "", "story"
     else:
         hero, pre = film_hero(sid, R), ""
-        filmjs, anchor = f'<script src="{R}film.js" defer></script>', "film"
+        filmjs, anchor = f'<script src="{R}film.js?v=20261217a" defer></script>', "film"
     s = T
     for k, v in {"{{HERO}}": hero, "{{PRELOAD}}": pre, "{{FILMJS}}": filmjs, "{{ANCHOR}}": anchor,
                  "{{NAVKEY}}": style["nav"], "{{PICKS}}": picks, "{{S}}": sid, "{{R}}": R}.items():

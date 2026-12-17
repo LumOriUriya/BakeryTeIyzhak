@@ -7,16 +7,16 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://hjlxuihsfsmnypzvrpwr.supabase.co; style-src 'self'; script-src 'self'; font-src 'self'; connect-src https://hjlxuihsfsmnypzvrpwr.supabase.co; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>הבייקרי של תל יצחק</title>
-<meta name="description" content="" />
+<meta name="description" content="בייקרי בשירות עצמי בכניסה לקיבוץ תל יצחק ובחבצלת השרון: לחמים, מאפים, סופגניות, מעדניה ויין." />
 <meta name="theme-color" content="#F3EDE3" />
 {{PRELOAD}}<link rel="icon" href="{{R}}img/favicon.png" />
 <link rel="stylesheet" href="{{R}}fonts/index.css" />
-<link rel="stylesheet" href="{{R}}styles.css" />
-<script src="{{R}}i18n.js"></script>
-<script src="{{R}}boot.js"></script>
-<script src="{{R}}data.js" defer></script>
-<script src="{{R}}db.js" defer></script>
-<script src="{{R}}app.js" defer></script>
+<link rel="stylesheet" href="{{R}}styles.css?v=20261217a" />
+<script src="{{R}}i18n.js?v=20261217a"></script>
+<script src="{{R}}boot.js?v=20261217a"></script>
+<script src="{{R}}data.js?v=20261217a" defer></script>
+<script src="{{R}}db.js?v=20261217a" defer></script>
+<script src="{{R}}app.js?v=20261217a" defer></script>
 {{FILMJS}}
 </head>
 <body>
@@ -46,7 +46,9 @@
     <button type="button" class="motion" id="motion" aria-pressed="false"><span class="motion-ico" aria-hidden="true"></span><span class="sr" id="motionLabel" data-t="motionOff">עצירת אנימציה</span></button>
     <a class="signin" href="{{R}}admin.html" data-t="signin">כניסה</a>
     <a class="btn btn-ink order-top ext" href="https://bakery.telyzhak.co.il/" target="_blank" rel="noopener"><span data-t="order">להזמנה</span></a>
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sheet"><span class="menu-ico" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr" data-t="menuOpen">תפריט</span></button>
   </div>
+  <div class="sheet" id="sheet" hidden></div>
 </header>
 
 <main id="main" tabindex="-1">
@@ -57,23 +59,18 @@
       <img class="m2" src="{{R}}img/ig/ig17.jpg" alt="" loading="lazy" width="360" height="640" />
     </div>
     <div class="about-text">
-      <p class="kicker" lang="en" dir="ltr" aria-hidden="true">OUR STORY</p>
+      <p class="kicker" data-t="aboutKicker">הסיפור שלנו</p>
       <h2 id="aboutTitle" data-t="aboutTitle"></h2>
       <p data-t="about1"></p>
       <p data-t="about2"></p>
       <p data-t="about3"></p>
-      <ul class="stats">
-        <li><b id="sFollow">13K</b><span data-t="statFollow"></span></li>
-        <li><b>2</b><span data-t="statBranches"></span></li>
-        <li><b>2017</b><span data-t="statYear"></span></li>
-        <li><b><span class="ltr" dir="ltr">140+</span></b><span data-t="statItems"></span></li>
-      </ul>
+      <p class="about-line" data-t="aboutLine"></p>
     </div>
   </section>
 
   <section id="menu" class="menu" aria-labelledby="menuTitle">
     <div class="sec-head">
-      <p class="kicker" lang="en" dir="ltr" aria-hidden="true">THE MENU</p>
+      <p class="kicker" data-t="menuKicker">התפריט</p>
       <h2 id="menuTitle" data-t="menuTitle"></h2>
       <p class="sub" data-t="menuSub"></p>
     </div>
@@ -86,7 +83,7 @@
 
   <section id="visit" class="visit" aria-labelledby="visitTitle">
     <div class="sec-head">
-      <p class="kicker" lang="en" dir="ltr" aria-hidden="true">COME VISIT</p>
+      <p class="kicker" data-t="visitKicker">בואו לבקר</p>
       <h2 id="visitTitle" data-t="visitTitle"></h2>
     </div>
     <div class="branches" id="branches"></div>

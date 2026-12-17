@@ -127,7 +127,8 @@ window.MENU = [
   P("pantry", "6a8440c8811a9c030cfa85ae", 49, "מחית פטריות כמהין", "Truffle mushroom paste", "Грибная паста с трюфелем", "معجون الفطر بالكمأة")
 ];
 
-window.IG = ["ig16", "ig12", "ig13", "ig17", "ig22", "ig18", "ig20"];
+/* the two tiles with text baked into the photo (ig13 "LOVE", ig20 "crunchy sugar") go last; phones show the first four */
+window.IG = ["ig16", "ig12", "ig17", "ig22", "ig18", "ig13", "ig20"];
 
 /* Scroll films: real 4K 16:9 footage (Pexels / Mixkit free licences, see credits.html), cut into frames:
    film/<id>/d/NNN.webp = 3840x2160 desktop, film/<id>/m/NNN.webp = 1080x1920 vertical crop of the same 4K master.
@@ -205,24 +206,27 @@ window.FILMS = {
     ],
     cta: { href: "#visit", key: "filmVisit" } },
   croissant: { accent: "#E8B04A", frames: 238, intro: true,
+    /* frames shown (1-based, inclusive): skips the blurred raw-dough kneading (10-36, 45-52), the dripping egg-wash brush (77-115)
+       and the ghosted crossfades (116-119, 167-169). Each chapter scrubs only its own kept frames, so the timing stays the same. */
+    keep: [[1, 9], [37, 44], [53, 76], [120, 166], [170, 238]],
     title: { he: "ככה נולד קרואסון", en: "How a croissant is born", ru: "Как рождается круассан", ar: "هكذا يولد الكرواسون" },
     chapters: [
-      { from: 0, to: 0.2, still: 30,
+      { from: 0, to: 0.2, still: 39, f0: 1, f1: 52,
         tag: { he: "נולד *מבצק*", en: "Born from *dough*", ru: "Рождён из *теста*", ar: "وُلد من *العجين*" },
         word: { he: "בצק", en: "DOUGH", ru: "ТЕСТО", ar: "عجين" },
         name: { he: "הכול מתחיל בבצק", en: "It all starts with dough", ru: "Всё начинается с теста", ar: "كل شيء يبدأ بالعجين" },
         line: { he: "קמח, חמאה, מים ושמרים, וידיים שלא ממהרות.", en: "Flour, butter, water and yeast, and hands that take their time.", ru: "Мука, масло, вода и дрожжи, и руки, которые не спешат.", ar: "طحين وزبدة وماء وخميرة، وأيدٍ لا تستعجل." } },
-      { from: 0.2, to: 0.48, still: 95,
+      { from: 0.2, to: 0.48, still: 71, f0: 53, f1: 119,
         tag: { he: "מגולגל *ביד*", en: "Rolled by *hand*", ru: "Свёрнут *вручную*", ar: "ملفوف *باليد*" },
         word: { he: "סהר", en: "CRESCENT", ru: "ПОЛУМЕСЯЦ", ar: "هلال" },
         name: { he: "מגלגלים ומברישים", en: "Rolled and brushed", ru: "Скручиваем и смазываем", ar: "لفّ ودهن" },
         line: { he: "משולש בצק מתגלגל לסהר, ומקבל הברשה עדינה בשביל הברק.", en: "A triangle of dough rolls into a crescent and gets a gentle brush for the shine.", ru: "Треугольник теста сворачивается в полумесяц и получает лёгкую смазку для блеска.", ar: "مثلث العجين يُلف على شكل هلال ويُدهن برفق ليلمع." } },
-      { from: 0.48, to: 0.7, still: 150,
+      { from: 0.48, to: 0.7, still: 150, f0: 120, f1: 169,
         tag: { he: "נאפה *לזהב*", en: "Baked to *gold*", ru: "Испечён до *золота*", ar: "مخبوز حتى *الذهب*" },
         word: { he: "זהב", en: "GOLDEN", ru: "ЗОЛОТО", ar: "ذهبي" },
         name: { he: "קרום זהוב", en: "A golden crust", ru: "Золотая корочка", ar: "قشرة ذهبية" },
         line: { he: "התנור עושה את שלו: קרום פריך, מבריק, וריח של חמאה בכל החדר.", en: "The oven does its part: a crisp, glossy crust and the smell of butter everywhere.", ru: "Печь делает своё: хрустящая блестящая корочка и запах масла повсюду.", ar: "يقوم الفرن بدوره: قشرة مقرمشة لامعة ورائحة زبدة في كل مكان." } },
-      { from: 0.7, to: 1, still: 225,
+      { from: 0.7, to: 1, still: 212, f0: 170, f1: 238,
         tag: { he: "נשבר *לשכבות*", en: "Broken into *layers*", ru: "Разломан на *слои*", ar: "مكسور إلى *طبقات*" },
         word: { he: "שכבות", en: "LAYERS", ru: "СЛОИ", ar: "طبقات" },
         name: { he: "שוברים ושומעים", en: "Break it and listen", ru: "Разломите и услышите", ar: "اكسره واستمع" },
