@@ -204,7 +204,7 @@ html[data-motion="on"] .rv.in { opacity: 1; transform: none; }
   .ig li:nth-child(n+5) { display: none; }
   .foot-grid { grid-template-columns: 1fr; }
 }
-@media (max-width: 380px) { .brand img { height: 36px; } .lang { padding: 0 4px; } }
+@media (max-width: 380px) { .brand { min-height: 44px; display: inline-flex; align-items: center; } .brand img { height: 36px; } .lang { padding: 0 4px; } }
 
 /* accessibility page */
 .doc { max-width: 760px; margin: 0 auto; padding: calc(var(--hdr) + 50px) 22px 80px; }
@@ -237,6 +237,7 @@ html[dir="rtl"] .film-scrim { --side-dir: 270deg; }
 /* stage list (Scroll Transformation): the film's stages as short lines, the current one lit, one word in the accent colour; each line is a button that jumps to its stage */
 .film-steps { position: absolute; z-index: 5; inset-inline-start: clamp(22px, 6vw, 110px); top: 46%; transform: translateY(-50%); width: min(470px, 42vw); list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
 .film-steps button { width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-height: 44px; padding: 6px 0; background: none; color: #fff; border: 0; font-family: var(--serif); font-size: clamp(22px, 2.3vw, 36px); font-weight: 400; line-height: 1.15; text-align: start; cursor: pointer; opacity: .42; transition: opacity .45s, transform .45s; text-shadow: 0 1px 18px rgba(0,0,0,.5); }
+.film-steps:focus-within { opacity: 1 !important; pointer-events: auto !important; }
 .film-steps button:hover { opacity: .75; }
 .film-steps button[aria-current] { opacity: 1; }
 .film-steps em { font-style: normal; color: var(--accent, var(--lemon)); }
