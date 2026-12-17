@@ -133,6 +133,9 @@
         intro.style.opacity = (1 - io).toFixed(3);
         intro.style.transform = "translate3d(0," + (-io * 8).toFixed(2) + "vh,0)";
         intro.style.pointerEvents = io > 0.5 ? "none" : "";
+        // the stage list waits until the intro copy has gone, so the two never sit on top of each other (phones)
+        var so = ss(0.7, 1, io); steps.style.opacity = so.toFixed(3);
+        steps.style.pointerEvents = so > 0.5 ? "" : "none";
       }
       cta.classList.toggle("on", c === F.chapters.length - 1 && u > 0.35);
       return Math.abs(p - pS) > 0.0002 || lastIdx < 0 || (!!aud && !aud.paused);
