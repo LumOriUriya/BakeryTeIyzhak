@@ -6,7 +6,7 @@
   var lang = H.lang;
   var isHome = !!$("#menu"), hasStory = !!$("#story");
   var ROOT = H.getAttribute("data-root") || "";
-  var nf = function (n) { return new Intl.NumberFormat(lang === "ar" ? "en-US" : lang, { maximumFractionDigits: 0 }).format(n); };
+  var nf = function (n) { return new Intl.NumberFormat(lang === "ar" ? "en-US" : lang, { maximumFractionDigits: 2 }).format(n); };
   var money = window.btMoney = function (n) { return lang === "he" || lang === "ar" ? nf(n) + " ₪" : "₪" + nf(n); };
   var el = function (tag, attrs, kids) {
     var e = document.createElement(tag);
@@ -77,15 +77,15 @@
     grid.innerHTML = "";
     MENU.filter(function (p) { return p.cat === cur; }).forEach(function (p) {
       var name = tr(p.name), heOnly = !p.name[lang];
-      var a = el("a", { href: B.product(p.id), target: "_blank", rel: "noopener" });
+      var a = el("a", { href: p.id ? B.product(p.id) : B.order, target: "_blank", rel: "noopener" });
       a.textContent = name; if (heOnly) a.setAttribute("lang", "he");
       a.appendChild(el("span", { "class": "sr", text: " " + t("newTab") }));
       var meta = el("p", { "class": "meta" }, [
-        el("span", {}, [el("span", { "class": "price", text: money(p.price) }), p.unit ? el("span", { "class": "unit", text: " · " + p.unit }) : null]),
+        el("span", {}, [p.price == null ? null : el("span", { "class": "price", text: money(p.price) }), p.unit ? el("span", { "class": "unit", text: " · " + p.unit }) : null]),
         el("span", { "class": "go", "aria-hidden": "true", text: t("cardCta") })
       ]);
       var li = el("li", { "class": "card rv" }, [
-        el("div", { "class": "ph" }, [el("img", { src: ROOT + "img/menu/" + p.id + ".jpg", alt: "", loading: "lazy", width: "600", height: "600" })]),
+        el("div", { "class": "ph" }, [el("img", { src: p.img || ROOT + "img/menu/" + p.id + ".jpg", alt: "", loading: "lazy", width: "600", height: "600" })]),
         el("h3", {}, [a]), meta
       ]);
       grid.appendChild(li);
@@ -391,12 +391,41 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !m.hidden) { set(false); b.focus(); } });
     m.addEventListener("focusout", function (e) { if (!m.hidden && e.relatedTarget && !m.contains(e.relatedTarget) && e.relatedTarget !== b) set(false); });
   }
+  /* ---------- LumOU DB: products + site settings edited in admin.html ----------
+     Read-only REST call with the public key. Any failure (schema not set up, offline) keeps the data.js menu. */
+  function loadDB() {
+    var D = window.DB; if (!isHome || !D || !window.fetch) return;
+    var h = { apikey: D.key, Authorization: "Bearer " + D.key, "Accept-Profile": D.schema };
+    var get = function (q) { return fetch(D.url + "/rest/v1/" + q, { headers: h }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }); };
+    get("products?select=*&active=eq.true&order=sort.asc,id.asc").then(function (rows) {
+      if (!rows || !rows.length) return;
+      var known = CATS.map(function (c) { return c.id; });
+      rows = rows.filter(function (r) { return known.indexOf(r.category) >= 0; }); if (!rows.length) return;
+      window.MENU = rows.map(function (r) {
+        return { cat: r.category, id: r.slug || "", price: r.price == null ? null : +r.price, unit: r.unit || "", img: (r.images || [])[0] || "",
+          name: { he: r.name, en: r.name_en || "", ru: r.name_ru || "", ar: r.name_ar || "" } };
+      });
+      var tabs = $("#tabs");
+      if (tabs && !MENU.some(function (p) { return p.cat === tabs.getAttribute("data-cur"); })) tabs.removeAttribute("data-cur");
+      if (tabs && !tabs.getAttribute("data-cur") && MENU.length) { var first = CATS.filter(function (c) { return MENU.some(function (p) { return p.cat === c.id; }); })[0]; if (first) tabs.setAttribute("data-cur", first.id); }
+      CATS = CATS.filter(function (c) { return MENU.some(function (p) { return p.cat === c.id; }); });
+      renderMenu();
+    }).catch(function () {});
+    get("settings?select=data&id=eq.1").then(function (rows) {
+      var d = rows && rows[0] && rows[0].data; if (!d) return;
+      ["phone", "whatsapp", "email", "instagram", "facebook"].forEach(function (k) { if (d[k]) B[k] = String(d[k]); });
+      if (d.whatsapp) B.whatsappShow = d.whatsappShow || ("0" + String(d.whatsapp).replace(/^972/, "")).replace(/^(\d{3})(\d{3})(\d+)$/, "$1-$2-$3");
+      renderBranches(); renderFoot(); reveal();
+    }).catch(function () {});
+  }
+
   function init() {
     setupLang(); setupMotion();
     if (hasStory) setupStory();
     setupHeader();
     setupPick();
     render();
+    loadDB();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

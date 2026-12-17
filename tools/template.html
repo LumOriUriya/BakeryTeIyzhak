@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex, nofollow" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://hjlxuihsfsmnypzvrpwr.supabase.co; style-src 'self'; script-src 'self'; font-src 'self'; connect-src https://hjlxuihsfsmnypzvrpwr.supabase.co; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>הבייקרי של תל יצחק</title>
 <meta name="description" content="" />
@@ -15,6 +15,7 @@
 <script src="{{R}}i18n.js"></script>
 <script src="{{R}}boot.js"></script>
 <script src="{{R}}data.js" defer></script>
+<script src="{{R}}db.js" defer></script>
 <script src="{{R}}app.js" defer></script>
 {{FILMJS}}
 </head>
@@ -43,6 +44,7 @@
     <label class="sr" for="lang" data-t="lang">שפה</label>
     <select id="lang" class="lang"></select>
     <button type="button" class="motion" id="motion" aria-pressed="false"><span class="motion-ico" aria-hidden="true"></span><span class="sr" id="motionLabel" data-t="motionOff">עצירת אנימציה</span></button>
+    <a class="signin" href="{{R}}admin.html" data-t="signin">כניסה</a>
     <a class="btn btn-ink order-top ext" href="https://bakery.telyzhak.co.il/" target="_blank" rel="noopener"><span data-t="order">להזמנה</span></a>
   </div>
 </header>
@@ -118,7 +120,7 @@
       </ul>
     </div>
   </div>
-  <p class="legal"><span id="year"></span> © <span data-t="rights"></span> · <a href="{{R}}accessibility.html" class="keep-lang" data-t="footA11y"></a> · <a href="{{R}}credits.html" class="keep-lang" data-t="footCredits"></a> · <span data-t="footCredit"></span></p>
+  <p class="legal"><span id="year"></span> © <span data-t="rights"></span> · <a href="{{R}}accessibility.html" class="keep-lang" data-t="footA11y"></a> · <a href="{{R}}credits.html" class="keep-lang" data-t="footCredits"></a> · <a href="{{R}}admin.html" data-t="footAdmin"></a> · <span data-t="footCredit"></span></p>
 </footer>
 </body>
 </html>
