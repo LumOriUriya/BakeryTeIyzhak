@@ -29,8 +29,7 @@ def film_hero(fid, R):
       <div class="film-scrim" aria-hidden="true"></div>
       <div class="film-intro">
         <img class="film-logo" src="{R}img/logo.png" alt="" width="440" height="319" />
-        <p class="kicker" data-t="heroKicker">EST. 2017</p>
-        <h1 id="heroTitle" data-t="heroTitle">הבייקרי של תל יצחק</h1>
+        <h1 id="heroTitle" data-t="heroLine">מאפים, לחמים ובוסתן ירוק בכניסה לקיבוץ</h1>
         <p class="lead" data-t="heroSub"></p>
         <p class="cue" aria-hidden="true"><span data-t="scroll">גללו למטה</span><i></i></p>
       </div>
@@ -56,7 +55,7 @@ def page(style, R):
         filmjs, anchor = "", "story"
     else:
         hero, pre = film_hero(sid, R), ""
-        filmjs, anchor = f'<script src="{R}film.js?v=20261217a" defer></script>', "film"
+        filmjs, anchor = f'<script src="{R}film.js?v=20261217b" defer></script>', "film"
     s = T
     for k, v in {"{{HERO}}": hero, "{{PRELOAD}}": pre, "{{FILMJS}}": filmjs, "{{ANCHOR}}": anchor,
                  "{{NAVKEY}}": style["nav"], "{{PICKS}}": picks, "{{S}}": sid, "{{R}}": R}.items():

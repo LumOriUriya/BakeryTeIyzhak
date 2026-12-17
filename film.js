@@ -152,7 +152,8 @@
         var so = ss(0.7, 1, io); steps.style.opacity = so.toFixed(3);
         steps.style.pointerEvents = so > 0.5 ? "" : "none";
       }
-      cta.classList.toggle("on", c === F.chapters.length - 1 && u > 0.35);
+      var ctaOn = c === F.chapters.length - 1 && u > 0.35;
+      cta.classList.toggle("on", ctaOn); stage.classList.toggle("cta-on", ctaOn);
       return Math.abs(p - pS) > 0.0002 || lastIdx < 0 || (!!aud && !aud.paused);
     }
     function setChapter() {
