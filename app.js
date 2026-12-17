@@ -100,8 +100,8 @@
       var maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(b.maps);
       var act = el("p", { "class": "actions" }, [
         extBtn(maps, t("directions")),
-        el("a", { "class": "btn", href: "tel:" + B.phone.replace(/-/g, "") }, [document.createTextNode(t("call") + " "), ltr(B.phone)]),
-        extBtn("https://wa.me/" + B.whatsapp, t("whatsapp"))
+        B.showPhones ? el("a", { "class": "btn", href: "tel:" + B.phone.replace(/-/g, "") }, [document.createTextNode(t("call") + " "), ltr(B.phone)]) : null,
+        B.showPhones ? extBtn("https://wa.me/" + B.whatsapp, t("whatsapp")) : null
       ]);
       w.appendChild(el("article", { "class": "branch rv", "aria-labelledby": "br-" + b.id }, [
         el("h3", { id: "br-" + b.id, text: tr(b.name) }),
@@ -117,14 +117,14 @@
     var u = $("#ig"); if (!u) return; u.innerHTML = "";
     IG.forEach(function (f) {
       u.appendChild(el("li", { "class": "rv" }, [el("a", { href: B.instagram, target: "_blank", rel: "noopener" }, [
-        el("img", { src: ROOT + "img/ig/" + f + ".jpg", alt: t("igAlt") + " " + t("newTab"), loading: "lazy", width: "360", height: "560" })
+        el("img", { src: ROOT + "img/" + f + ".jpg", alt: t("igAlt") + " " + t("newTab"), loading: "lazy", width: "360", height: "560" })
       ])]));
     });
   }
   function renderFoot() {
     var u = $("#footContact"); if (!u) return; u.innerHTML = "";
-    u.appendChild(el("li", {}, [el("a", { href: "tel:" + B.phone.replace(/-/g, "") }, [ltr(B.phone)])]));
-    u.appendChild(el("li", {}, [el("a", { href: "https://wa.me/" + B.whatsapp, target: "_blank", rel: "noopener" }, [document.createTextNode(t("whatsapp") + " "), ltr(B.whatsappShow), el("span", { "class": "sr", text: " " + t("newTab") })])]));
+    if (B.showPhones) u.appendChild(el("li", {}, [el("a", { href: "tel:" + B.phone.replace(/-/g, "") }, [ltr(B.phone)])]));
+    if (B.showPhones) u.appendChild(el("li", {}, [el("a", { href: "https://wa.me/" + B.whatsapp, target: "_blank", rel: "noopener" }, [document.createTextNode(t("whatsapp") + " "), ltr(B.whatsappShow), el("span", { "class": "sr", text: " " + t("newTab") })])]));
     u.appendChild(el("li", {}, [el("a", { href: "mailto:" + B.email }, [ltr(B.email)])]));
     u.appendChild(el("li", { text: tr(B.branches[0].address) }));
   }
