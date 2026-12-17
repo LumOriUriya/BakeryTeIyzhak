@@ -391,6 +391,40 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !m.hidden) { set(false); b.focus(); } });
     m.addEventListener("focusout", function (e) { if (!m.hidden && e.relatedTarget && !m.contains(e.relatedTarget) && e.relatedTarget !== b) set(false); });
   }
+  // narrow screens (<=980px): the header keeps the logo, the order button and one menu button;
+  // the nav links, style picker, language, motion and sign-in move into the sheet that button opens
+  function setupSheet() {
+    var btn = $("#menuBtn"), sheet = $("#sheet"), tools = $(".tools"), top = $("#top"); if (!btn || !sheet) return;
+    var nav = $("#top nav"), order = $(".order-top"), mq = matchMedia("(max-width: 980px)");
+    var parts = [nav, $(".pick"), $('label[for="lang"]'), $("#lang"), $("#motion"), $(".signin")].filter(Boolean);
+    function place() {
+      if (mq.matches) {
+        var row = $(".sheet-row", sheet) || el("div", { "class": "sheet-row" });
+        parts.forEach(function (n) { if (n === nav) sheet.insertBefore(n, sheet.firstChild); else row.appendChild(n); });
+        sheet.appendChild(row);
+      } else {
+        set(false);
+        parts.forEach(function (n) { if (n === nav) top.insertBefore(n, tools); else tools.insertBefore(n, order); });
+      }
+    }
+    function set(open) {
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      sheet.hidden = !open; top.classList.toggle("open", open);
+    }
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation(); var open = sheet.hidden; set(open);
+      if (open) { var a = sheet.querySelector("a, button, select"); if (a) a.focus(); }
+    });
+    sheet.addEventListener("click", function (e) { if (e.target.closest && e.target.closest('.nav a')) set(false); });
+    document.addEventListener("click", function (e) { if (!sheet.hidden && !sheet.contains(e.target) && e.target !== btn) set(false); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || sheet.hidden) return;
+      var pm = $("#pickMenu"); if (pm && !pm.hidden) return; // the style list closes first
+      set(false); btn.focus();
+    }, true);
+    if (mq.addEventListener) mq.addEventListener("change", place); else mq.addListener(place);
+    place();
+  }
   /* ---------- LumOU DB: products + site settings edited in admin.html ----------
      Read-only REST call with the public key. Any failure (schema not set up, offline) keeps the data.js menu. */
   function loadDB() {
@@ -424,6 +458,7 @@
     if (hasStory) setupStory();
     setupHeader();
     setupPick();
+    setupSheet();
     render();
     loadDB();
   }

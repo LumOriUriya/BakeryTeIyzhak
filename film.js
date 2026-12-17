@@ -23,6 +23,14 @@
     var stage = $(".film-stage", sec), cv = $(".film-cv", sec), cx = cv.getContext("2d");
     var word = $(".film-word", sec), panel = $(".film-panel", sec), steps = $(".film-steps", sec), cta = $(".film-cta", sec), bar = $(".film-load i", sec), intro = $(".film-intro", sec);
     var set = null, frames = [], loaded = 0, want = false, W = 0, Hh = 0, DPR = 1, pS = -1, lastIdx = -1, active = -2;
+    // F.keep (optional): frame ranges to show, 1-based inclusive; frames outside them are never loaded or drawn.
+    // Each chapter (C.f0..C.f1) then scrubs only its own kept frames, so chapter timing stays as written.
+    var KEEP = null, CH = null;
+    if (F.keep) {
+      KEEP = [];
+      F.keep.forEach(function (r) { for (var f = r[0]; f <= r[1]; f++) KEEP.push(f - 1); });
+      CH = F.chapters.map(function (C) { return KEEP.filter(function (i) { return i >= C.f0 - 1 && i <= C.f1 - 1; }); });
+    }
     var me = { sec: sec, tick: tick, resize: resize, render: render, wake: function () { want = true; load(); } };
     // films with a sound track (FILMS[id].audio): the scroll drives the frames, and the sound follows the same moment
     var aud = null, sound = null, still = 0, lastP = -1;
@@ -61,7 +69,9 @@
       if (!want || s === set) return;
       set = s; frames = new Array(N); loaded = 0; lastIdx = -1;
       var order = [], seen = {};
-      [16, 8, 4, 2, 1].forEach(function (st) { for (var i = 0; i < N; i += st) if (!seen[i]) { seen[i] = 1; order.push(i); } });
+      var all = KEEP || Array.apply(null, Array(N)).map(function (_, i) { return i; });
+      [16, 8, 4, 2, 1].forEach(function (st) { for (var k = 0; k < all.length; k += st) if (!seen[all[k]]) { seen[all[k]] = 1; order.push(all[k]); } });
+      var total = all.length;
       var mySet = set, active_ = 0;
       (function next() {
         while (active_ < 6 && order.length) {
@@ -70,8 +80,8 @@
             im.onload = function () {
               active_--; if (mySet !== set) return;
               frames[i] = im; loaded++; kick();
-              if (bar) bar.style.transform = "scaleX(" + (loaded / N) + ")";
-              if (loaded === N) sec.classList.add("ready");
+              if (bar) bar.style.transform = "scaleX(" + (loaded / total) + ")";
+              if (loaded === total) sec.classList.add("ready");
               lastIdx = -1; next();
             };
             im.onerror = function () { active_--; next(); };
@@ -96,8 +106,13 @@
       cx.drawImage(im, (cv.width - dw) / 2, (cv.height - dh) / 2, dw, dh);
     }
     // one sharp frame at a time (no blending: mixing two frames looks soft)
+    function frameAt(p) {
+      if (!CH) return clamp(Math.round(p * (N - 1)), 0, N - 1);
+      var c = chapterAt(p), C = F.chapters[c], L = CH[c], u = clamp((p - C.from) / (C.to - C.from), 0, 1);
+      return L[clamp(Math.round(u * (L.length - 1)), 0, L.length - 1)];
+    }
     function draw(p) {
-      var idx = clamp(Math.round(p * (N - 1)), 0, N - 1), im = nearest(idx);
+      var idx = frameAt(p), im = nearest(idx);
       if (!im || (idx === lastIdx && frames[idx])) return;
       lastIdx = frames[idx] ? idx : -1;
       cover(im);
