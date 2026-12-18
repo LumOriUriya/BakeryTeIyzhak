@@ -68,15 +68,16 @@ window.STORY = [
 window.FINALE = { key: "box", id: "691444374a9c898d6243ca78", price: 200,
   name: { he: "מארז מיקס 12 סופגניות ספיישל", en: "Special mix box · 12 sufganiyot", ru: "Специальный набор · 12 пончиков", ar: "علبة مشكلة خاصة · 12 سفغانية" } };
 
-/* curated menu (the full catalogue of 140+ items stays on their ordering site) */
+/* curated menu (the full catalogue of 140+ items stays on their ordering site).
+   tone = the menu section colour while that category is open (breads cream, sweet pastries honey, savoury olive), rule = its chapter rule */
 window.CATS = [
-  { id: "bread", name: { he: "מאפים ולחמים", en: "Breads & bakes", ru: "Хлеб и выпечка", ar: "مخبوزات وخبز" } },
-  { id: "deli", name: { he: "מעדניה וסלטים", en: "Deli & salads", ru: "Деликатесы и салаты", ar: "أطعمة جاهزة وسلطات" } },
-  { id: "cheese", name: { he: "גבינות ופסטות", en: "Cheese & pasta", ru: "Сыры и паста", ar: "أجبان ومعكرونة" } },
-  { id: "cakes", name: { he: "עוגות וקינוחים", en: "Cakes & desserts", ru: "Торты и десерты", ar: "كعك وحلويات" } },
-  { id: "cookies", name: { he: "עוגיות וקרקרים", en: "Cookies & crackers", ru: "Печенье и крекеры", ar: "بسكويت وكراكرز" } },
-  { id: "wine", name: { he: "משקאות ויין", en: "Drinks & wine", ru: "Напитки и вино", ar: "مشروبات ونبيذ" } },
-  { id: "pantry", name: { he: "מוצרי מזווה", en: "Pantry", ru: "Бакалея", ar: "مؤن" } }
+  { id: "bread", tone: "#F6EFE3", rule: "#B08A55", line: { he: "חלות, לחמים, בורקס וקישים.", en: "Challah, loaves, bourekas and quiches.", ru: "Халы, хлеб, бурекасы и киши.", ar: "خبز الحلة، أرغفة، بوريكاس وكيش." }, name: { he: "מאפים ולחמים", en: "Breads & bakes", ru: "Хлеб и выпечка", ar: "مخبوزات وخبز" } },
+  { id: "deli", tone: "#EDEFE1", rule: "#5F6E32", line: { he: "ממרחים, סלטים ודגים מעושנים.", en: "Spreads, salads and smoked fish.", ru: "Намазки, салаты и копчёная рыба.", ar: "ممرّحات وسلطات وسمك مدخّن." }, name: { he: "מעדניה וסלטים", en: "Deli & salads", ru: "Деликатесы и салаты", ar: "أطعمة جاهزة وسلطات" } },
+  { id: "cheese", tone: "#EFF0DF", rule: "#5F6E32", line: { he: "גבינות, רביולי, ניוקי ומגשי גבינות.", en: "Cheeses, ravioli, gnocchi and cheese platters.", ru: "Сыры, равиоли, ньокки и сырные тарелки.", ar: "أجبان ورافيولي ونيوكي وصواني أجبان." }, name: { he: "גבינות ופסטות", en: "Cheese & pasta", ru: "Сыры и паста", ar: "أجبان ومعكرونة" } },
+  { id: "cakes", tone: "#F6E7C9", rule: "#B9791F", line: { he: "עוגות בחיתוך, פאים ובלינצ׳ס.", en: "Cake bars, pies and blintzes.", ru: "Торты, пироги и блинчики.", ar: "كعك وفطائر وبلينتشيس." }, name: { he: "עוגות וקינוחים", en: "Cakes & desserts", ru: "Торты и десерты", ar: "كعك وحلويات" } },
+  { id: "cookies", tone: "#F5E5C6", rule: "#B9791F", line: { he: "עוגיות, ביסקוטי, קרקרים וגרנולה.", en: "Cookies, biscotti, crackers and granola.", ru: "Печенье, бискотти, крекеры и гранола.", ar: "بسكويت وبسكوتي وكراكرز وغرانولا." }, name: { he: "עוגיות וקרקרים", en: "Cookies & crackers", ru: "Печенье и крекеры", ar: "بسكويت وكراكرز" } },
+  { id: "wine", tone: "#F3E8E6", rule: "#8A4655", line: { he: "יינות מדבר וסנגרייה.", en: "Midbar wines and sangria.", ru: "Вина «Мидбар» и сангрия.", ar: "نبيذ ميدبار وسانغريا." }, name: { he: "משקאות ויין", en: "Drinks & wine", ru: "Напитки и вино", ar: "مشروبات ونبيذ" } },
+  { id: "pantry", tone: "#F1ECE2", rule: "#857A66", line: { he: "ממרח פיסטוק, שמן זית, מלח ים וכמהין.", en: "Pistachio spread, olive oil, sea salt and truffle.", ru: "Фисташковая паста, оливковое масло, морская соль и трюфель.", ar: "كريمة فستق، زيت زيتون، ملح بحري وكمأة." }, name: { he: "מוצרי מזווה", en: "Pantry", ru: "Бакалея", ar: "مؤن" } }
 ];
 const P = (cat, id, price, he, en, ru, ar, unit) => ({ cat, id, price, unit: unit || "", name: { he, en, ru, ar } });
 window.MENU = [
@@ -130,9 +131,10 @@ window.MENU = [
   P("pantry", "6a8440c8811a9c030cfa85ae", 49, "מחית פטריות כמהין", "Truffle mushroom paste", "Грибная паста с трюфелем", "معجون الفطر بالكمأة")
 ];
 
-/* img/<path>.jpg; phones show the first four. No tiles with text baked into the photo (ig13 "LOVE" and ig20 "crunchy sugar" were
-   replaced by two menu photos: sourdough loaf, sesame challah). ig22-patio = the patio photo cropped above the road and the crane. */
-window.IG = ["ig/ig16", "ig/ig12", "ig/ig17", "ig/ig22-patio", "ig/ig18", "menu/64655f937a861980910cff2e", "menu/646565377a861980910cff80"];
+/* img/<path>.jpg. Ordered by colour, warm to cool (red antipasti, orange doughnuts, lemon, golden challah, pink, pink-blue, pale-blue
+   mozzarella), shown as square tiles with one centre crop; phones scroll the same strip sideways. The person (ig12) and palm (ig22-patio)
+   tiles were dropped from the strip (2026-12-18 upgrade brief); ig13 "LOVE" and ig20 "crunchy sugar" stay out (text baked into the photo). */
+window.IG = ["menu/64674b017a861980910d3251", "ig/ig18", "menu/646610ef7a861980910d1025", "menu/646565377a861980910cff80", "ig/ig16", "ig/ig17", "menu/64663e767a861980910d163e"];
 
 /* Scroll films: real 4K 16:9 footage (Pexels / Mixkit free licences, see credits.html), cut into frames:
    film/<id>/d/NNN.webp = 3840x2160 desktop, film/<id>/m/NNN.webp = 1080x1920 vertical crop of the same 4K master.

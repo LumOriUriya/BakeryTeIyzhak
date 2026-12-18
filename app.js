@@ -74,19 +74,30 @@
       tabs.appendChild(b);
     });
     $("#deal").hidden = cur !== "cookies";
+    // chapter header of the open category; the section takes the category's colour (page chrome only, never the photos)
+    var C = CATS.filter(function (c) { return c.id === cur; })[0] || CATS[0], chap = $("#chap");
+    if (!chap) { chap = el("div", { id: "chap", "class": "chap" }); grid.parentNode.insertBefore(chap, grid); }
+    chap.innerHTML = "";
+    chap.appendChild(el("h3", { "class": "chap-t", text: tr(C.name) }));
+    if (C.line) chap.appendChild(el("p", { "class": "chap-l", text: tr(C.line) }));
+    var sec = $("#menu");
+    if (C.tone) sec.style.setProperty("--tone", C.tone); else sec.style.removeProperty("--tone");
+    if (C.rule) sec.style.setProperty("--rule", C.rule); else sec.style.removeProperty("--rule");
+    sec.setAttribute("data-cat", C.id);
     grid.innerHTML = "";
     MENU.filter(function (p) { return p.cat === cur; }).forEach(function (p) {
       var name = tr(p.name), heOnly = !p.name[lang];
       var a = el("a", { href: p.id ? B.product(p.id) : B.order, target: "_blank", rel: "noopener" });
       a.textContent = name; if (heOnly) a.setAttribute("lang", "he");
       a.appendChild(el("span", { "class": "sr", text: " " + t("newTab") }));
+      // price row sits on one baseline at the bottom of every card, whatever the length of the name
       var meta = el("p", { "class": "meta" }, [
-        el("span", {}, [p.price == null ? null : el("span", { "class": "price", text: money(p.price) }), p.unit ? el("span", { "class": "unit", text: " · " + p.unit }) : null]),
+        el("span", { "class": "pr" }, [p.price == null ? null : el("span", { "class": "price", text: money(p.price) }), p.unit ? el("span", { "class": "unit", dir: "ltr", text: p.unit }) : null]),
         el("span", { "class": "go", "aria-hidden": "true", text: t("cardCta") })
       ]);
       var li = el("li", { "class": "card rv" }, [
         el("div", { "class": "ph" }, [el("img", { src: p.img || ROOT + "img/menu/" + p.id + ".jpg", alt: "", loading: "lazy", width: "600", height: "600" })]),
-        el("h3", {}, [a]), meta
+        el("h4", {}, [a]), meta
       ]);
       grid.appendChild(li);
     });
@@ -117,7 +128,7 @@
     var u = $("#ig"); if (!u) return; u.innerHTML = "";
     IG.forEach(function (f) {
       u.appendChild(el("li", { "class": "rv" }, [el("a", { href: B.instagram, target: "_blank", rel: "noopener" }, [
-        el("img", { src: ROOT + "img/" + f + ".jpg", alt: t("igAlt") + " " + t("newTab"), loading: "lazy", width: "360", height: "560" })
+        el("img", { src: ROOT + "img/" + f + ".jpg", alt: t("igAlt") + " " + t("newTab"), loading: "lazy", width: "600", height: "600" })
       ])]));
     });
   }
@@ -145,7 +156,7 @@
   var io;
   function reveal() {
     if (!("IntersectionObserver" in window)) { $$(".rv").forEach(function (n) { n.classList.add("in"); }); return; }
-    io = io || new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
+    io = io || new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px 6% 0px" });
     $$(".rv:not(.in)").forEach(function (n) { io.observe(n); });
   }
 
