@@ -138,7 +138,8 @@
       var po = (showIntro ? ss(0.52, 0.66, u) : ss(0.04, 0.2, u)) * (last ? 1 : 1 - ss(0.84, 0.97, u));
       panel.style.opacity = po.toFixed(3);
       panel.style.transform = "translate3d(0," + ((1 - po) * 18).toFixed(1) + "px,0)";
-      Array.prototype.forEach.call(steps.querySelectorAll("i"), function (bar, k) { var Ck = F.chapters[k]; bar.style.transform = "scaleX(" + clamp((pS - Ck.from) / (Ck.to - Ck.from), 0, 1).toFixed(4) + ")"; });
+      fillWords(c, u);
+      Array.prototype.forEach.call(steps.querySelectorAll(".st-bar i"), function (bar, k) { var Ck = F.chapters[k]; bar.style.transform = "scaleX(" + clamp((pS - Ck.from) / (Ck.to - Ck.from), 0, 1).toFixed(4) + ")"; });
       var wo = ss(0, 0.18, u) * (c === F.chapters.length - 1 ? 1 : 1 - ss(0.85, 1, u));
       if (showIntro) wo *= ss(0.6, 0.9, u);
       if (word) word.style.opacity = (wo * 0.9).toFixed(3);
@@ -164,6 +165,7 @@
       $(".fp-line", panel).textContent = tr(C.line);
       Array.prototype.forEach.call(steps.querySelectorAll("button"), function (b, k) {
         if (k === active) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
+        b.parentNode.classList.toggle("on", k === active);
       });
     }
     function jump(k) {
@@ -172,22 +174,38 @@
       scrollTo({ top: target, behavior: motionOn() ? "smooth" : "auto" });
     }
     // a stage line like "Whipped by *steam*": the word between stars gets the film's accent colour
+    // each word is its own span, so the active line can fill word by word as the stage plays (tick → fillWords)
     function tagEl(C) {
       var txt = tr(C.tag || C.name), span = el("span", { "class": "st-t" });
       txt.split(/(\*[^*]+\*)/).forEach(function (part) {
         if (!part) return;
-        if (part.charAt(0) === "*") span.appendChild(el("em", { text: part.slice(1, -1) })); else span.appendChild(document.createTextNode(part));
+        var accent = part.charAt(0) === "*", host = accent ? el("em") : span;
+        (accent ? part.slice(1, -1) : part).split(/(\s+)/).forEach(function (w) {
+          if (!w) return;
+          if (/^\s+$/.test(w)) host.appendChild(document.createTextNode(w)); else host.appendChild(el("span", { "class": "w", text: w }));
+        });
+        if (accent) span.appendChild(host);
       });
       return span;
+    }
+    // the active stage line lights up one word at a time over the first part of its stage; earlier stages stay lit
+    function fillWords(c, u) {
+      Array.prototype.forEach.call(steps.children, function (li, k) {
+        var ws = li.querySelectorAll(".w"), n = ws.length, lit = k < c ? n : k > c ? 0 : u < 0.03 ? 0 : Math.max(1, Math.ceil(ss(0.03, 0.7, u) * n - 0.35));
+        li.classList.toggle("done", k < c);
+        for (var j = 0; j < n; j++) ws[j].classList.toggle("lit", j < lit);
+      });
     }
     function render() {
       if (F.accent) sec.style.setProperty("--accent", F.accent);
       // chapter buttons (real controls), the flat list, and texts in the current language
       steps.innerHTML = "";
       F.chapters.forEach(function (C, k) {
-        var b = el("button", { type: "button" }, [tagEl(C), el("span", { "class": "st-bar", "aria-hidden": "true" }, [el("i")])]);
+        // numbered stage label + a dot on the stepper line (the stages are a real sequence)
+        var num = el("span", { "class": "st-n", "aria-hidden": "true", text: String(k + 1).padStart(2, "0") });
+        var b = el("button", { type: "button" }, [el("span", { "class": "st-row" }, [num, tagEl(C)]), el("span", { "class": "st-bar", "aria-hidden": "true" }, [el("i")])]);
         b.addEventListener("click", function () { jump(k); });
-        steps.appendChild(el("li", {}, [b]));
+        steps.appendChild(el("li", {}, [el("span", { "class": "st-dot", "aria-hidden": "true" }), b]));
       });
       steps.setAttribute("aria-label", tr(F.title));
       var list = $(".film-flat ol", sec); list.innerHTML = "";
