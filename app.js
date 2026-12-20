@@ -54,6 +54,7 @@
   }
   function setupMotion() {
     var b = $("#motion"); if (!b) return;
+    var hp = $("#heroPlay"); if (hp) hp.addEventListener("click", function () { if (!motionOn()) b.click(); }); // reduced motion: play from the poster
     b.addEventListener("click", function () {
       var m = motionOn() ? "off" : "on";
       H.setAttribute("data-motion", m);

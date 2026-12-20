@@ -102,11 +102,12 @@
       for (var d = 1; d < N; d++) { if (frames[i - d]) return frames[i - d]; if (frames[i + d]) return frames[i + d]; }
       return null;
     }
-    function cover(im, w, h, alpha) {
-      var iw = w || im.naturalWidth, ih = h || im.naturalHeight, s = Math.max(cv.width / iw, cv.height / ih), dw = iw * s, dh = ih * s;
+    function cover(im, w, h, alpha, z) {
+      var iw = w || im.naturalWidth, ih = h || im.naturalHeight, s = Math.max(cv.width / iw, cv.height / ih) * (z || 1), dw = iw * s, dh = ih * s;
+      var fy = z > 1 ? (F.heroFocus || 0.5) : 0.5, y0 = clamp(cv.height / 2 - fy * dh, cv.height - dh, 0);
       cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = "high";
       cx.globalAlpha = alpha == null ? 1 : alpha;
-      cx.drawImage(im, (cv.width - dw) / 2, (cv.height - dh) / 2, dw, dh);
+      cx.drawImage(im, (cv.width - dw) / 2, y0, dw, dh);
       cx.globalAlpha = 1;
     }
     // one sharp frame at a time (no blending: mixing two frames looks soft).
@@ -128,8 +129,16 @@
       return { idx: L ? L[clamp(i, 0, L.length - 1)] : clamp(i, 0, N - 1), h: h };
     }
     function frameAt(p) { return seg(p).idx; }
+    // F.heroZoom (landscape screens only): the opening hold is framed closer on the product, so its motion fills the
+    // screen from second 1; the zoom eases back to the film's own framing while the first chapter scrubs in.
+    function zoomAt(p) {
+      if (!F.heroZoom || !F.intro || !Hh || W / Hh < 0.9 || chapterAt(p) !== 0) return 1;
+      var C = F.chapters[0], u = clamp((p - C.from) / (C.to - C.from), 0, 1);
+      return 1 + (F.heroZoom - 1) * (1 - ss(HERO, INA, u));
+    }
+    var lastZ = 1;
     // ---- hold loops: hidden muted inline videos, drawn onto the canvas over the still
-    var LV = "4", loops = [], hold = -1, holdAt = 0, wd = 0, vLast = -1, live = false;
+    var LV = "5", loops = [], hold = -1, holdAt = 0, wd = 0, vLast = -1, live = false;
     var nLoops = F.chapters.length + (F.intro ? 1 : 0);
     function vset() { return F.single ? "d" : pickSet(); }
     function loopEl(k) {
@@ -167,18 +176,19 @@
       return { v: L.v, a: clamp((now - holdAt) / 450, 0, 1) };
     }
     function draw(p) {
-      var sg = seg(p), idx = sg.idx, im = nearest(idx);
+      var sg = seg(p), idx = sg.idx, im = nearest(idx), z = zoomAt(p), zc = Math.abs(z - lastZ) > 0.0005;
+      lastZ = z;
       setHold(sg.h);
       var lv = sg.h >= 0 ? liveLoop() : null;
       if (lv && lv.a >= 1) {                       // the loop alone: repaint on each new video frame
-        if (live && lv.v.currentTime === vLast) return;
-        live = true; vLast = lv.v.currentTime; cover(lv.v, lv.v.videoWidth, lv.v.videoHeight); return;
+        if (live && lv.v.currentTime === vLast && !zc) return;
+        live = true; vLast = lv.v.currentTime; cover(lv.v, lv.v.videoWidth, lv.v.videoHeight, 1, z); return;
       }
       if (!im) return;
-      if (!lv && !live && idx === lastIdx && frames[idx]) return;
+      if (!lv && !live && idx === lastIdx && frames[idx] && !zc) return;
       lastIdx = frames[idx] ? idx : -1; live = !!lv;
-      cover(im);
-      if (lv) cover(lv.v, lv.v.videoWidth, lv.v.videoHeight, lv.a);   // crossfade in over the last scrub frame
+      cover(im, 0, 0, 1, z);
+      if (lv) cover(lv.v, lv.v.videoWidth, lv.v.videoHeight, lv.a, z);   // crossfade in over the last scrub frame
     }
     function progress() {
       var r = sec.getBoundingClientRect(), span = r.height - innerHeight;

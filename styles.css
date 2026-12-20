@@ -404,3 +404,7 @@ html[lang="he"] .film-intro .kicker, html[lang="ar"] .film-intro .kicker,
 html[lang="he"] .foot h2, html[lang="ar"] .foot h2,
 html[lang="he"] .branch h4, html[lang="ar"] .branch h4,
 html[lang="he"] .cue, html[lang="ar"] .cue { letter-spacing: 0; }
+/* reduced motion / motion off: the hero poster carries a play button (2026-12-20) */
+.hero-play { display: none; margin-top: 22px; width: 60px; height: 60px; border-radius: 50%; border: 1px solid rgba(255,255,255,.7); background: rgba(8,6,4,.45); color: #fff; align-items: center; justify-content: center; cursor: pointer; text-shadow: none; }
+.hero-play:hover, .hero-play:focus-visible { background: rgba(8,6,4,.7); }
+html[data-motion="off"] .hero-play { display: inline-flex; }
