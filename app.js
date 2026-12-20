@@ -235,10 +235,15 @@
       var o = enter * (1 - exit);
       if (o <= 0.001) { if (im.style.opacity !== "0") im.style.opacity = "0"; return; }
       var tilt = clamp(vel * 40, -10, 10);
-      var sc = s.s * (0.78 + 0.22 * enter) * (1 + 0.18 * exit);
-      var rot = (1 - enter) * -18 + exit * 14 + tilt + ptr.tx * 4;
-      var ty = (1 - enter) * (k === 0 ? 34 : 10) - exit * 6 + ptr.ty * -2;
-      var tx = ptr.tx * -2.5;
+      // living hold (2026-12-20): there is no footage of these pastries, only the bakery's real photos, so each one
+      // breathes on its own clock even when the hand stops: an eased push (zoom 1 -> 1.045 -> 1), a slow float and a
+      // small sway, plus the particles that never stop falling. Never frozen, never a reversed action.
+      var tt = now / 1000 + k * 1.7, tw = Math.PI * 2;
+      var push = 1 + 0.045 * (0.5 - 0.5 * Math.cos(tw * tt / 6.5));
+      var sc = s.s * (0.78 + 0.22 * enter) * (1 + 0.18 * exit) * push;
+      var rot = (1 - enter) * -18 + exit * 14 + tilt + ptr.tx * 4 + 1.8 * Math.sin(tw * tt / 9);
+      var ty = (1 - enter) * (k === 0 ? 34 : 10) - exit * 6 + ptr.ty * -2 + 1.6 * Math.sin(tw * tt / 5.2);
+      var tx = ptr.tx * -2.5 + 1.1 * Math.sin(tw * tt / 7.3);
       im.style.opacity = String(o);
       im.style.transform = "translate3d(" + tx + "%," + ty + "%,0) rotate(" + rot.toFixed(2) + "deg) scale(" + sc.toFixed(4) + ")";
       im.style.filter = exit > 0.01 ? "blur(" + (exit * 10).toFixed(1) + "px)" : "";
@@ -256,12 +261,12 @@
     var word = stage.querySelector(".word");
     word.style.opacity = String(wo);
     stage.style.setProperty("--fill", (100 - ss(0.08, 0.8, u) * 100).toFixed(1) + "%");
-    stage.style.setProperty("--wx", ((u - 0.5) * (H.dir === "rtl" ? 9 : -9)).toFixed(2) + "vw");
+    stage.style.setProperty("--wx", ((u - 0.5) * (H.dir === "rtl" ? 9 : -9) + 1.2 * Math.sin(now / 1900)).toFixed(2) + "vw");
     $(".story-cta").classList.toggle("on", (active >= 0 && !inFinale && po > 0.5) || fo > 0.5);
 
     // particles: a steady fall plus extra while scrolling
     var fx = active < 0 ? "flour" : inFinale ? "finale" : STORY[active].fx;
-    var rate = (active < 0 ? 0.35 : inFinale ? 0.9 : 0.6) + Math.min(1.6, Math.abs(vel) * 90);
+    var rate = (active < 0 ? 0.9 : inFinale ? 0.9 : 0.6) + Math.min(1.6, Math.abs(vel) * 90);
     if (p > 0.995 && Math.abs(vel) < 0.001) rate = 0.15;
     emitN(fx, rate);
     stepParts();
