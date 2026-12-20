@@ -74,14 +74,26 @@ html[lang="ar"] .word span { letter-spacing: 0; }
 .word-f { color: rgba(28, 27, 24, .085); clip-path: inset(0 var(--fill, 100%) 0 0); }
 html[dir="rtl"] .word-f { clip-path: inset(0 0 0 var(--fill, 100%)); }
 .plate { position: absolute; z-index: 2; left: 50%; top: 52%; width: min(74vh, 84vw); aspect-ratio: 1; transform: translate(-50%, -50%); }
-.plate img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; will-change: transform, opacity, filter;
+.plate img, .plate video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; will-change: transform, opacity, filter;
   -webkit-mask-image: radial-gradient(circle at 50% 52%, #000 44%, rgba(0,0,0,.6) 56%, transparent 69%);
           mask-image: radial-gradient(circle at 50% 52%, #000 44%, rgba(0,0,0,.6) 56%, transparent 69%); }
-.plate img.box { -webkit-mask-image: radial-gradient(ellipse 62% 60% at 50% 50%, #000 70%, transparent 100%); mask-image: radial-gradient(ellipse 62% 60% at 50% 50%, #000 70%, transparent 100%); }
+.plate .box { -webkit-mask-image: radial-gradient(ellipse 62% 60% at 50% 50%, #000 70%, transparent 100%); mask-image: radial-gradient(ellipse 62% 60% at 50% 50%, #000 70%, transparent 100%); }
 .intro { position: absolute; z-index: 4; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: var(--hdr) 20px 40px; will-change: opacity, transform; }
 .intro-logo { width: min(400px, 72vw); height: auto; margin-bottom: 18px; }
+.intro-text { display: flex; flex-direction: column; align-items: center; }
+.intro-media { width: min(30vh, 46vw); aspect-ratio: 1; margin-bottom: 10px; flex: none; }
+.intro-media video { width: 100%; height: 100%; object-fit: cover; display: block;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 60%, rgba(0,0,0,.55) 76%, transparent 94%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 60%, rgba(0,0,0,.55) 76%, transparent 94%); }
+
 .intro h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(32px, 4.4vw, 64px); max-width: 15em; margin: 0 0 10px; }
 .intro .lead { font-size: clamp(17px, 1.6vw, 21px); color: var(--muted); max-width: 32em; margin: 0; }
+@media (min-width: 1000px) {
+  .intro { flex-direction: row; gap: clamp(24px, 4vw, 72px); padding-inline: clamp(30px, 6vw, 110px); }
+  .intro-media { width: min(46vw, 64vh); margin: 0; order: 2; }
+  .intro-text { flex: 0 1 560px; }
+  .intro .intro-logo { width: min(340px, 26vw); }
+  .intro h1 { font-size: clamp(32px, 3.4vw, 54px); max-width: 11em; }
+}
 .cue { position: absolute; bottom: 28px; margin: 0; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--muted); }
 html[lang="ar"] .cue { letter-spacing: 0; }
 .cue i { width: 1.5px; height: 46px; background: linear-gradient(var(--ink), transparent); animation: cue 1.8s infinite; transform-origin: top; }
@@ -110,6 +122,7 @@ html[lang="ar"] .cue { letter-spacing: 0; }
 html[data-motion="off"] .story { height: auto; }
 html[data-motion="off"] .stage { position: relative; }
 html[data-motion="off"] .plate img.plain { opacity: .55 !important; }
+html[data-motion="off"] .plate video { display: none; }
 html[data-motion="off"] .panel, html[data-motion="off"] .finale, html[data-motion="off"] .dots, html[data-motion="off"] .story-title, html[data-motion="off"] .story-cta, html[data-motion="off"] .cue { display: none; }
 
 /* about */
@@ -254,6 +267,9 @@ html[data-motion="on"] .rv.in { opacity: 1; transform: none; }
 .film-word { display: none; }
 html[dir="rtl"] .film-scrim { --side-dir: 270deg; }
 .film-intro { position: absolute; z-index: 4; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: var(--hdr) 20px 60px; will-change: opacity, transform; text-shadow: 0 1px 2px rgba(0,0,0,.55), 0 2px 26px rgba(0,0,0,.6); }
+/* the opening copy sits on a soft local shade (fades with the copy), so it reads on a light frame like the matcha table */
+.film-intro::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 44% 42% at 50% 55%, rgba(8,6,4,.46) 0, rgba(8,6,4,.22) 55%, transparent 100%); }
+@media (max-width: 640px) { .film-intro::before { background: radial-gradient(ellipse 80% 40% at 50% 52%, rgba(8,6,4,.46) 0, rgba(8,6,4,.22) 55%, transparent 100%); } }
 .film-logo { filter: brightness(0) invert(1) drop-shadow(0 2px 18px rgba(0,0,0,.55)); }
 .film-logo { width: min(300px, 60vw); height: auto; margin-bottom: 22px; }
 .film-intro .kicker { color: rgba(255,255,255,.85); letter-spacing: .32em; font-weight: 500; }

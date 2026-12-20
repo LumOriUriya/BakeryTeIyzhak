@@ -161,7 +161,7 @@
   }
 
   /* ---------- the scroll film ---------- */
-  var story, stage, plate, imgs = [], cv, cx, W = 0, Hh = 0, DPR = 1, parts = [], idx = -2, pS = 0, lastP = 0, vel = 0, ptr = { x: -9999, y: -9999, tx: 0, ty: 0 };
+  var story, stage, plate, imgs = [], vids = [], introV = null, cv, cx, W = 0, Hh = 0, DPR = 1, parts = [], idx = -2, pS = 0, lastP = 0, vel = 0, ptr = { x: -9999, y: -9999, tx: 0, ty: 0 };
   var T0 = 0.085, T1 = 0.87, N, L;
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
   var ss = function (a, b, v) { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); };
@@ -173,7 +173,14 @@
       var im = el("img", { src: ROOT + "img/story/" + s.key + ".jpg", alt: "", "class": s.key, width: "800", height: "800", decoding: "async" });
       if (i > 1) im.loading = "lazy";
       plate.appendChild(im); imgs.push(im);
+      // living stop (2026-12-20, "כל האופציות צריך להיות וידאו"): a real video loop of this very photo (AI video image-to-video,
+      // start image = the photo, eased back to frame 0) plays over it while it is on stage; the photo stays under it.
+      var v = mkVideo(ROOT + "img/story/v/" + s.key + "-" + vset() + ".mp4", i < 2 ? "auto" : "none");
+      v.className = s.key + " lv"; plate.appendChild(v); vids.push(v);
     });
+    // the opening: the 12-sufganiya box, alive, beside the title
+    introV = $(".intro-v");
+    if (introV) { introV.poster = ROOT + "img/story/box.jpg"; prepVideo(introV); introV.src = ROOT + "img/story/v/box-" + vset() + ".mp4"; introV.preload = "auto"; }
     var d = $("#dots"); STORY.forEach(function () { d.appendChild(el("li")); });
     resize();
     addEventListener("resize", resize);
@@ -181,6 +188,18 @@
     addEventListener("scroll", kick, { passive: true });
     stillFrame(); kick();
   }
+  window.BTSup = { vids: function () { return vids.map(function (v) { return { t: +v.currentTime.toFixed(2), paused: v.paused, o: v.style.opacity }; }); },
+    intro: function () { return introV ? { t: +introV.currentTime.toFixed(2), paused: introV.paused } : null; } };
+  function vset() { return Math.min(innerWidth, innerHeight * 1.2) < 700 ? "m" : "d"; }
+  function prepVideo(v) {
+    v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.tabIndex = -1;
+    v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
+    v.addEventListener("playing", function () { v._go = true; });
+    return v;
+  }
+  function mkVideo(src, pre) { var v = prepVideo(document.createElement("video")); v.preload = pre; v.src = src; return v; }
+  function vPlay(v) { if (v.paused) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } }
+  function vStop(v, rewind) { if (!v.paused) v.pause(); if (rewind && v.currentTime > 0) { try { v.currentTime = 0; } catch (e) {} } v._go = false; }
   function resize() {
     if (!cv) return;
     DPR = Math.min(2, devicePixelRatio || 1); W = stage.clientWidth; Hh = stage.clientHeight;
@@ -195,6 +214,8 @@
   function stillFrame() {
     if (!imgs.length) return;
     imgs.forEach(function (im, i) { im.style.opacity = i === 0 ? "" : "0"; im.style.transform = "scale(1.1) translateY(12%)"; im.style.filter = ""; });
+    vids.forEach(function (v) { v.style.opacity = "0"; vStop(v, true); });
+    if (introV) { if (motionOn()) vPlay(introV); else vStop(introV, true); }
     $("#intro").style.opacity = 1; $("#intro").style.transform = "";
     parts.length = 0; if (cx) cx.clearRect(0, 0, W, Hh);
     stage.style.removeProperty("--tone");
@@ -217,6 +238,7 @@
     intro.style.opacity = String(1 - io_);
     intro.style.transform = "translate3d(0," + (-io_ * 14) + "vh,0) scale(" + (1 - io_ * 0.06) + ")";
     intro.style.pointerEvents = io_ > 0.5 ? "none" : "";
+    if (introV) { if (io_ < 0.999) vPlay(introV); else vStop(introV, false); }
     $("#storyTitle").style.opacity = String(ss(T0 - 0.01, T0 + 0.02, p) * (1 - ss(T0 + L * 0.7, T0 + L * 0.95, p)));
     $("#dots").style.opacity = String(ss(T0 - 0.02, T0 + 0.01, p) * (1 - ss(T1, T1 + 0.03, p)));
 
@@ -233,20 +255,21 @@
       else enter = ss(start - L * 0.16, start + L * 0.14, p);
       exit = k === N ? 0 : ss(T0 + (k + 1) * L - L * 0.14, T0 + (k + 1) * L + L * 0.16, p);
       var o = enter * (1 - exit);
-      if (o <= 0.001) { if (im.style.opacity !== "0") im.style.opacity = "0"; return; }
+      var v = vids[k];
+      if (o <= 0.001) { if (im.style.opacity !== "0") { im.style.opacity = "0"; v.style.opacity = "0"; } vStop(v, true); return; }
       var tilt = clamp(vel * 40, -10, 10);
-      // living hold (2026-12-20): there is no footage of these pastries, only the bakery's real photos, so each one
-      // breathes on its own clock even when the hand stops: an eased push (zoom 1 -> 1.045 -> 1), a slow float and a
-      // small sway, plus the particles that never stop falling. Never frozen, never a reversed action.
-      var tt = now / 1000 + k * 1.7, tw = Math.PI * 2;
-      var push = 1 + 0.045 * (0.5 - 0.5 * Math.cos(tw * tt / 6.5));
-      var sc = s.s * (0.78 + 0.22 * enter) * (1 + 0.18 * exit) * push;
-      var rot = (1 - enter) * -18 + exit * 14 + tilt + ptr.tx * 4 + 1.8 * Math.sin(tw * tt / 9);
-      var ty = (1 - enter) * (k === 0 ? 34 : 10) - exit * 6 + ptr.ty * -2 + 1.6 * Math.sin(tw * tt / 5.2);
-      var tx = ptr.tx * -2.5 + 1.1 * Math.sin(tw * tt / 7.3);
-      im.style.opacity = String(o);
-      im.style.transform = "translate3d(" + tx + "%," + ty + "%,0) rotate(" + rot.toFixed(2) + "deg) scale(" + sc.toFixed(4) + ")";
-      im.style.filter = exit > 0.01 ? "blur(" + (exit * 10).toFixed(1) + "px)" : "";
+      // the motion at a stop is the real video loop now (2026-12-20); code only moves the pastry in and out
+      var sc = s.s * (0.78 + 0.22 * enter) * (1 + 0.18 * exit);
+      var rot = (1 - enter) * -18 + exit * 14 + tilt + ptr.tx * 4;
+      var ty = (1 - enter) * (k === 0 ? 34 : 10) - exit * 6 + ptr.ty * -2;
+      var tx = ptr.tx * -2.5;
+      var tf = "translate3d(" + tx + "%," + ty + "%,0) rotate(" + rot.toFixed(2) + "deg) scale(" + sc.toFixed(4) + ")";
+      var fl = exit > 0.01 ? "blur(" + (exit * 10).toFixed(1) + "px)" : "";
+      im.style.opacity = String(o); im.style.transform = tf; im.style.filter = fl;
+      if (v.preload !== "auto") v.preload = "auto";
+      if (vids[k + 1] && vids[k + 1].preload !== "auto") vids[k + 1].preload = "auto";
+      vPlay(v);
+      v.style.opacity = v._go && v.readyState >= 2 ? String(o) : "0"; v.style.transform = tf; v.style.filter = fl;
     });
 
     // text panel, word, tone, dots, cta

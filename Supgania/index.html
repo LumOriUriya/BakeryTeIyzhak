@@ -13,12 +13,12 @@
 <link rel="preload" href="../fonts/FrankRuhlLibre-400-hebrew.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="icon" href="../img/favicon.png" />
 <link rel="stylesheet" href="../fonts/index.css?v=20261218a" />
-<link rel="stylesheet" href="../styles.css?v=20261218a" />
+<link rel="stylesheet" href="../styles.css?v=20261220a" />
 <script src="../i18n.js?v=20261218a"></script>
 <script src="../boot.js?v=20261218a"></script>
 <script src="../data.js?v=20261218a" defer></script>
 <script src="../db.js?v=20261218a" defer></script>
-<script src="../app.js?v=20261220s" defer></script>
+<script src="../app.js?v=20261220t" defer></script>
 
 </head>
 <body>
@@ -40,9 +40,9 @@
     <div class="pick">
       <button type="button" class="pick-btn" id="pickBtn" aria-expanded="false" aria-controls="pickMenu"><span class="pick-l" data-t="styleLabel">סגנון</span> <b data-t="nStory"></b><i aria-hidden="true"></i></button>
       <ul class="pick-menu" id="pickMenu" hidden>
+        <li><a class="keep-lang" href="../Matcha/" data-t="nMatcha"></a></li>
         <li><a class="keep-lang" href="../Supgania/" data-t="nStory" aria-current="page"></a></li>
         <li><a class="keep-lang" href="../Coffee/" data-t="nCoffee"></a></li>
-        <li><a class="keep-lang" href="../Matcha/" data-t="nMatcha"></a></li>
         <li><a class="keep-lang" href="../Croissant/" data-t="nCroissant"></a></li>
         <li><a class="keep-lang" href="../Breakfast/" data-t="nBreakfast"></a></li>
       </ul>
@@ -67,9 +67,12 @@
       <div class="plate" id="plate" aria-hidden="true"></div>
 
       <div class="intro" id="intro">
-        <img class="intro-logo" src="../img/logo.png" alt="" width="440" height="319" />
-        <h1 id="heroTitle" data-t="heroLine">מאפים, לחמים ובוסתן ירוק בכניסה לקיבוץ</h1>
-        <p class="lead" data-t="heroSub"></p>
+        <div class="intro-media" aria-hidden="true"><video class="intro-v" muted playsinline loop preload="none" tabindex="-1"></video></div>
+        <div class="intro-text">
+          <img class="intro-logo" src="../img/logo.png" alt="" width="440" height="319" />
+          <h1 id="heroTitle" data-t="heroLine">מאפים, לחמים ובוסתן ירוק בכניסה לקיבוץ</h1>
+          <p class="lead" data-t="heroSub"></p>
+        </div>
         <p class="cue" aria-hidden="true"><span data-t="scroll">גללו למטה</span><i></i></p>
       </div>
 

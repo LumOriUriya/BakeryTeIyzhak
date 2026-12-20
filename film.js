@@ -129,7 +129,7 @@
     }
     function frameAt(p) { return seg(p).idx; }
     // ---- hold loops: hidden muted inline videos, drawn onto the canvas over the still
-    var LV = "1", loops = [], hold = -1, holdAt = 0, wd = 0, vLast = -1, live = false;
+    var LV = "2", loops = [], hold = -1, holdAt = 0, wd = 0, vLast = -1, live = false;
     var nLoops = F.chapters.length + (F.intro ? 1 : 0);
     function vset() { return F.single ? "d" : pickSet(); }
     function loopEl(k) {
