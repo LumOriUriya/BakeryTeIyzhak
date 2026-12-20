@@ -22,7 +22,7 @@
     var id = sec.getAttribute("data-film"), F = FILMS[id], N = F.frames;
     var stage = $(".film-stage", sec), cv = $(".film-cv", sec), cx = cv.getContext("2d");
     var word = $(".film-word", sec), panel = $(".film-panel", sec), steps = $(".film-steps", sec), cta = $(".film-cta", sec), bar = $(".film-load i", sec), intro = $(".film-intro", sec);
-    var set = null, frames = [], loaded = 0, want = false, W = 0, Hh = 0, DPR = 1, pS = -1, lastIdx = -1, active = -2;
+    var tLast = 0, set = null, frames = [], loaded = 0, want = false, W = 0, Hh = 0, DPR = 1, pS = -1, lastIdx = -1, active = -2;
     // F.keep (optional): frame ranges to show, 1-based inclusive; frames outside them are never loaded or drawn.
     // Each chapter (C.f0..C.f1) then scrubs only its own kept frames, so chapter timing stays as written.
     var KEEP = null, CH = null;
@@ -31,7 +31,9 @@
       F.keep.forEach(function (r) { for (var f = r[0]; f <= r[1]; f++) KEEP.push(f - 1); });
       CH = F.chapters.map(function (C) { return KEEP.filter(function (i) { return i >= C.f0 - 1 && i <= C.f1 - 1; }); });
     }
-    var me = { sec: sec, tick: tick, resize: resize, render: render, wake: function () { want = true; load(); } };
+    var me = { sec: sec, tick: tick, resize: resize, render: render, wake: function () { want = true; load(); preloadLoops(false); },
+      preload: function () { if (want) preloadLoops(true); }, stop: function () { stopLoops(); },
+      loop: function () { var L = loops[hold]; return { hold: hold, t: L ? +L.v.currentTime.toFixed(2) : 0, playing: !!(L && !L.v.paused && L.go), live: live }; } };
     // films with a sound track (FILMS[id].audio): the scroll drives the frames, and the sound follows the same moment
     var aud = null, sound = null, still = 0, lastP = -1;
     if (F.audio) {
@@ -100,22 +102,83 @@
       for (var d = 1; d < N; d++) { if (frames[i - d]) return frames[i - d]; if (frames[i + d]) return frames[i + d]; }
       return null;
     }
-    function cover(im) {
-      var iw = im.naturalWidth, ih = im.naturalHeight, s = Math.max(cv.width / iw, cv.height / ih), dw = iw * s, dh = ih * s;
+    function cover(im, w, h, alpha) {
+      var iw = w || im.naturalWidth, ih = h || im.naturalHeight, s = Math.max(cv.width / iw, cv.height / ih), dw = iw * s, dh = ih * s;
       cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = "high";
+      cx.globalAlpha = alpha == null ? 1 : alpha;
       cx.drawImage(im, (cv.width - dw) / 2, (cv.height - dh) / 2, dw, dh);
+      cx.globalAlpha = 1;
     }
-    // one sharp frame at a time (no blending: mixing two frames looks soft)
-    function frameAt(p) {
-      if (!CH) return clamp(Math.round(p * (N - 1)), 0, N - 1);
-      var c = chapterAt(p), C = F.chapters[c], L = CH[c], u = clamp((p - C.from) / (C.to - C.from), 0, 1);
-      return L[clamp(Math.round(u * (L.length - 1)), 0, L.length - 1)];
+    // one sharp frame at a time (no blending: mixing two frames looks soft).
+    // Living holds (2026-12-20, "אין כאן וידאו"): each chapter scrubs to its still frame, HOLDS there while a loop of
+    // the same real footage plays over it (film/<id>/loop/h<k>-<d|m>.mp4, an eased ping-pong that opens on that exact
+    // frame), then scrubs on. A film with an intro also holds on its first frame, so the hero moves as the page opens.
+    var HA = 0.42, HB = 0.72, HERO = 0.14, INA = 0.5, INB = 0.8;
+    function seg(p) {
+      var c = chapterAt(p), C = F.chapters[c], u = clamp((p - C.from) / (C.to - C.from), 0, 1);
+      var L = CH ? CH[c] : null, a, b, st;
+      if (L) { a = 0; b = L.length - 1; st = L.indexOf(C.still - 1); if (st < 0) st = Math.round(b / 2); }
+      else { a = Math.round(C.from * (N - 1)); b = Math.round(C.to * (N - 1)); st = clamp(C.still - 1, a, b); }
+      var intro0 = F.intro && c === 0, ha = intro0 ? INA : HA, hb = intro0 ? INB : HB, pos, h = -1;
+      if (intro0 && u <= HERO) { pos = a; h = 0; }
+      else if (u < ha) { var s0 = intro0 ? HERO : 0; pos = a + (st - a) * ss(s0, ha, u); }
+      else if (u <= hb) { pos = st; h = (F.intro ? 1 : 0) + c; }
+      else pos = st + (b - st) * ss(hb, 1, u);
+      var i = Math.round(pos);
+      return { idx: L ? L[clamp(i, 0, L.length - 1)] : clamp(i, 0, N - 1), h: h };
+    }
+    function frameAt(p) { return seg(p).idx; }
+    // ---- hold loops: hidden muted inline videos, drawn onto the canvas over the still
+    var LV = "1", loops = [], hold = -1, holdAt = 0, wd = 0, vLast = -1, live = false;
+    var nLoops = F.chapters.length + (F.intro ? 1 : 0);
+    function vset() { return F.single ? "d" : pickSet(); }
+    function loopEl(k) {
+      var L = loops[k];
+      if (!L) {
+        var v = document.createElement("video");
+        v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.preload = "none"; v.tabIndex = -1;
+        v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
+        v.style.cssText = "position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none";
+        L = loops[k] = { v: v, set: "", go: false };
+        v.addEventListener("playing", function () { L.go = true; });
+        document.body.appendChild(v);
+      }
+      var st = vset();
+      if (L.set !== st) { L.set = st; L.go = false; L.v.src = ROOT + "film/" + id + "/loop/h" + k + "-" + st + ".mp4?v=" + LV; }
+      return L;
+    }
+    function preloadLoops(all) { for (var k = 0; k < (all ? nLoops : 1); k++) { var L = loopEl(k); if (L.v.preload !== "auto") L.v.preload = "auto"; } }
+    function play(L) { var pr = L.v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    function setHold(h) {
+      if (h === hold) return;
+      var prev = loops[hold]; hold = h; holdAt = performance.now();
+      if (prev) setTimeout(function () { if (loops[hold] !== prev) prev.v.pause(); }, 400);
+      if (h < 0) { if (live) { live = false; lastIdx = -1; } return; }
+      var L = loopEl(h); L.v.preload = "auto"; L.go = false;
+      try { L.v.currentTime = 0; } catch (e) {}
+      play(L);
+    }
+    function stopLoops() { loops.forEach(function (L) { if (L) L.v.pause(); }); hold = -1; if (live) { live = false; lastIdx = -1; } }
+    function liveLoop() {
+      var L = loops[hold], now = performance.now(); if (!L) return null;
+      if (L.v.paused && now - wd > 700) { wd = now; play(L); }
+      if (!L.go && !L.v.paused && L.v.readyState >= 3 && L.v.currentTime > 0) L.go = true;
+      if (!L.go || L.v.readyState < 2 || !L.v.videoWidth) { holdAt = now; return null; }
+      return { v: L.v, a: clamp((now - holdAt) / 450, 0, 1) };
     }
     function draw(p) {
-      var idx = frameAt(p), im = nearest(idx);
-      if (!im || (idx === lastIdx && frames[idx])) return;
-      lastIdx = frames[idx] ? idx : -1;
+      var sg = seg(p), idx = sg.idx, im = nearest(idx);
+      setHold(sg.h);
+      var lv = sg.h >= 0 ? liveLoop() : null;
+      if (lv && lv.a >= 1) {                       // the loop alone: repaint on each new video frame
+        if (live && lv.v.currentTime === vLast) return;
+        live = true; vLast = lv.v.currentTime; cover(lv.v, lv.v.videoWidth, lv.v.videoHeight); return;
+      }
+      if (!im) return;
+      if (!lv && !live && idx === lastIdx && frames[idx]) return;
+      lastIdx = frames[idx] ? idx : -1; live = !!lv;
       cover(im);
+      if (lv) cover(lv.v, lv.v.videoWidth, lv.v.videoHeight, lv.a);   // crossfade in over the last scrub frame
     }
     function progress() {
       var r = sec.getBoundingClientRect(), span = r.height - innerHeight;
@@ -125,10 +188,10 @@
 
     function tick() {
       var r = sec.getBoundingClientRect();
-      if (r.bottom < -50 || r.top > innerHeight + 50) { if (aud && !aud.paused) aud.pause(); return false; }
-      var p = progress();
+      if (r.bottom < -50 || r.top > innerHeight + 50) { if (aud && !aud.paused) aud.pause(); if (hold >= 0) stopLoops(); return false; }
+      var p = progress(), now = performance.now(), dt = Math.min(64, now - (tLast || now)); tLast = now;
       if (pS < 0) pS = p;
-      pS += (p - pS) * 0.16;
+      pS += (p - pS) * (1 - Math.exp(-dt / 140));   // time-based glide
       if (Math.abs(p - pS) < 0.0002) pS = p;
       var c = chapterAt(pS), C = F.chapters[c], u = clamp((pS - C.from) / (C.to - C.from), 0, 1);
       draw(pS); syncSound(pS);
@@ -155,7 +218,7 @@
       }
       var ctaOn = c === F.chapters.length - 1 && u > 0.35;
       cta.classList.toggle("on", ctaOn); stage.classList.toggle("cta-on", ctaOn);
-      return Math.abs(p - pS) > 0.0002 || lastIdx < 0 || (!!aud && !aud.paused);
+      return Math.abs(p - pS) > 0.0002 || lastIdx < 0 || hold >= 0 || (!!aud && !aud.paused);
     }
     function setChapter() {
       var C = F.chapters[active];
@@ -170,7 +233,7 @@
     }
     function jump(k) {
       var r = sec.getBoundingClientRect(), span = r.height - innerHeight, C = F.chapters[k];
-      var target = scrollY + r.top + span * (C.from + (C.to - C.from) * (F.intro && k === 0 ? 0.9 : 0.45));
+      var target = scrollY + r.top + span * (C.from + (C.to - C.from) * (F.intro && k === 0 ? 0.64 : 0.56));
       scrollTo({ top: target, behavior: motionOn() ? "smooth" : "auto" });
     }
     // a stage line like "Whipped by *steam*": the word between stars gets the film's accent colour
@@ -220,6 +283,7 @@
       if (F.cta.ext) { a.target = "_blank"; a.rel = "noopener"; }
       if (intro) intro.style.backgroundImage = motionOn() ? "" : 'url("' + ROOT + 'film/' + id + '/d/' + pad(F.chapters[0].still) + '.webp")';
       if (aud && !motionOn()) aud.pause();
+      if (!motionOn()) stopLoops();
       soundLabel();
       active = -2; lastIdx = -1;
     }
@@ -228,7 +292,7 @@
 
   var running = false;
   function loop() {
-    if (!motionOn()) { running = false; return; }
+    if (!motionOn()) { running = false; films.forEach(function (f) { f.stop(); }); return; }
     var busy = false;
     films.forEach(function (f) { if (f.tick()) busy = true; });
     if (busy) requestAnimationFrame(loop); else running = false;
@@ -244,6 +308,9 @@
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { films.forEach(function (f) { if (f.sec === e.target) { f.wake(); kick(); } }); } }); }, { rootMargin: "150% 0px 150% 0px" });
     films.forEach(function (f) { io.observe(f.sec); });
     addEventListener("scroll", kick, { passive: true });
+    var pre = function () { films.forEach(function (f) { f.preload(); }); };
+    if (document.readyState === "complete") setTimeout(pre, 300); else addEventListener("load", pre);
+    window.BTFilm = { loop: function () { return films[0] && films[0].loop(); }, n: function () { return films.length; } };
     addEventListener("resize", function () { films.forEach(function (f) { f.resize(); }); kick(); });
     document.addEventListener("bt:render", function () { films.forEach(function (f) { f.render(); }); kick(); });
     document.addEventListener("bt:motion", function (e) { films.forEach(function (f) { f.render(); if (e.detail.on) f.wake(); }); kick(); });
