@@ -165,7 +165,7 @@ window.FILMS = {
         line: { he: "קצף עשיר, ציור עדין, וריח של בוקר טוב. מחכה לכם בבייקרי.", en: "Rich foam, a delicate pattern, the smell of a good morning. Waiting for you at the bakery.", ru: "Густая пена, нежный узор и запах доброго утра. Ждёт вас в пекарне.", ar: "رغوة غنية ورسم رقيق ورائحة صباح جميل. بانتظاركم في المخبز." } }
     ],
     cta: { href: "#visit", key: "filmVisit" } },
-  matcha: { accent: "#A8C66C", frames: 431, single: true, heroZoom: 1.4, heroFocus: 0.56, audio: "film/matcha/sound.m4a", duration: 35.9, intro: true,
+  matcha: { accent: "#A8C66C", frames: 431, single: true, heroZoom: 1.45, heroFocus: 0.56, audio: "film/matcha/sound.m4a", duration: 35.9, intro: true,
     title: { he: "ככה נבנה מנגו מאצ׳ה", en: "How a mango matcha is built", ru: "Как собирается манго-матча", ar: "هكذا يُحضَّر ماتشا المانجو" },
     chapters: [
       { from: 0, to: 0.224, still: 90,
