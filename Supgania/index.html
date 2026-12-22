@@ -9,16 +9,16 @@
 <title>הבייקרי של תל יצחק</title>
 <meta name="description" content="בייקרי בשירות עצמי בכניסה לקיבוץ תל יצחק ובחבצלת השרון: לחמים, מאפים, סופגניות, מעדניה ויין." />
 <meta name="theme-color" content="#F3EDE3" />
-<link rel="preload" href="../img/story/plain.jpg" as="image" />
+<link rel="preload" href="../img/story/box.jpg" as="image" fetchpriority="high" />
 <link rel="preload" href="../fonts/FrankRuhlLibre-400-hebrew.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="icon" href="../img/favicon.png" />
 <link rel="stylesheet" href="../fonts/index.css?v=20261218a" />
-<link rel="stylesheet" href="../styles.css?v=20261220a" />
+<link rel="stylesheet" href="../styles.css?v=20261222a" />
 <script src="../i18n.js?v=20261218a"></script>
 <script src="../boot.js?v=20261218a"></script>
 <script src="../data.js?v=20261218a" defer></script>
 <script src="../db.js?v=20261218a" defer></script>
-<script src="../app.js?v=20261220t" defer></script>
+<script src="../app.js?v=20261222a" defer></script>
 
 </head>
 <body>
@@ -59,7 +59,7 @@
 
 <main id="main" tabindex="-1">
 
-  <!-- the scroll film -->
+  <!-- the sufganiyot: plain sections, each with its own looping video (app.js) -->
   <section id="story" class="story" aria-labelledby="heroTitle">
     <div class="stage" id="stage">
       <canvas id="fx" aria-hidden="true"></canvas>
@@ -67,7 +67,7 @@
       <div class="plate" id="plate" aria-hidden="true"></div>
 
       <div class="intro" id="intro">
-        <div class="intro-media" aria-hidden="true"><video class="intro-v" muted playsinline loop preload="none" tabindex="-1"></video></div>
+        <div class="intro-media" aria-hidden="true"><video class="intro-v" muted playsinline loop preload="auto" tabindex="-1" aria-hidden="true" disablepictureinpicture poster="../img/story/box.jpg"></video></div>
         <div class="intro-text">
           <img class="intro-logo" src="../img/logo.png" alt="" width="440" height="319" />
           <h1 id="heroTitle" data-t="heroLine">מאפים, לחמים ובוסתן ירוק בכניסה לקיבוץ</h1>

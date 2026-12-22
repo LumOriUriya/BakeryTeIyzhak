@@ -136,8 +136,8 @@ window.MENU = [
    tiles were dropped from the strip (2026-12-18 upgrade brief); ig13 "LOVE" and ig20 "crunchy sugar" stay out (text baked into the photo). */
 window.IG = ["menu/64674b017a861980910d3251", "ig/ig18", "menu/646610ef7a861980910d1025", "menu/646565377a861980910cff80", "ig/ig16", "ig/ig17", "menu/64663e767a861980910d163e"];
 
-/* Scroll films: real 4K 16:9 footage (Pexels / Mixkit free licences, see credits.html), cut into frames:
-   film/<id>/d/NNN.webp = 3840x2160 desktop, film/<id>/m/NNN.webp = 1080x1920 vertical crop of the same 4K master.
+/* Films: real 4K 16:9 footage (Pexels / Mixkit free licences, see credits.html), cut into frames:
+   Since 2026-12-22 each hold is a plain looping video: film/<id>/loop/h<k>-d.mp4 (landscape), -m.mp4 (portrait, 720 px), posters in film/<id>/poster.
    Chapters: [from, to] = share of the film's scroll. */
 window.FILMS = {
   coffee: { accent: "#E0A15E", frames: 265, intro: true,

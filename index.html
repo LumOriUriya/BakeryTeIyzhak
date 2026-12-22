@@ -9,16 +9,18 @@
 <title>הבייקרי של תל יצחק</title>
 <meta name="description" content="בייקרי בשירות עצמי בכניסה לקיבוץ תל יצחק ובחבצלת השרון: לחמים, מאפים, סופגניות, מעדניה ויין." />
 <meta name="theme-color" content="#F3EDE3" />
+<link rel="preload" as="image" href="film/matcha/poster/h0-d.webp?v=7" media="(min-aspect-ratio: 9/10)" fetchpriority="high" />
+<link rel="preload" as="image" href="film/matcha/poster/h0-m.webp?v=7" media="(max-aspect-ratio: 9/10)" fetchpriority="high" />
 <link rel="preload" href="fonts/FrankRuhlLibre-400-hebrew.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="icon" href="img/favicon.png" />
 <link rel="stylesheet" href="fonts/index.css?v=20261218a" />
-<link rel="stylesheet" href="styles.css?v=20261220h" />
+<link rel="stylesheet" href="styles.css?v=20261222a" />
 <script src="i18n.js?v=20261218a"></script>
 <script src="boot.js?v=20261218a"></script>
 <script src="data.js?v=20261220i" defer></script>
 <script src="db.js?v=20261218a" defer></script>
-<script src="app.js?v=20261220h" defer></script>
-<script src="film.js?v=20261220i" defer></script>
+<script src="app.js?v=20261222a" defer></script>
+<script src="film.js?v=20261222a" defer></script>
 </head>
 <body>
 <a class="skip" href="#main" data-t="skip">דלג לתוכן</a>
@@ -58,10 +60,10 @@
 
 <main id="main" tabindex="-1">
 
-  <!-- scroll film: real 4K footage, scrubbed by the scroll (film.js) -->
+  <!-- the film: plain sections, each with its own looping video of the real footage (film.js) -->
   <section id="film" class="film" data-film="matcha" aria-labelledby="heroTitle">
     <div class="film-stage">
-      <canvas class="film-cv" aria-hidden="true"></canvas>
+      <video class="film-v" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1" disablepictureinpicture poster="film/matcha/poster/h0-d.webp?v=7" data-d="film/matcha/loop/h0-d.mp4?v=7" data-m="film/matcha/loop/h0-m.mp4?v=7" data-pd="film/matcha/poster/h0-d.webp?v=7" data-pm="film/matcha/poster/h0-m.webp?v=7"></video>
       <div class="film-scrim" aria-hidden="true"></div>
       <div class="film-intro">
         <img class="film-logo" src="img/logo.png" alt="" width="440" height="319" />
