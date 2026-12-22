@@ -26,6 +26,8 @@
     var p = portrait.matches ? v.getAttribute("data-pm") : v.getAttribute("data-pd");
     if (p && v.getAttribute("poster") !== p) v.setAttribute("poster", p);
     if (v.getAttribute("data-on") === s) return false;
+    // the opening video lists its two files as <source media> in the page, so it starts downloading while the page parses
+    if (!v.getAttribute("data-on") && v.querySelector("source")) { v.setAttribute("data-on", s); return false; }
     v.setAttribute("data-on", s); v.src = s; return true;
   }
   function warm(v) { if (!motionOn()) return; v.preload = "auto"; if (setSrc(v)) v.load(); }
