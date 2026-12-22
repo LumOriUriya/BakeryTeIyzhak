@@ -63,7 +63,8 @@
     // the opening: the hold-0 loop in place of the old canvas; it autoplays (motion on)
     var cv = $(".film-cv", intro), v0 = $("video.film-v", intro) || mkVideo(id, 0, true);
     if (cv) cv.parentNode.replaceChild(v0, cv);
-    v0.autoplay = motionOn();
+    // the page markup autoplays it so it starts before the scripts run; motion off stops it here
+    v0.autoplay = motionOn(); if (!v0.autoplay) v0.pause();
     watch(v0);
     // the old single-stage parts move into the chapter sections
     var oldPanel = $(".film-panel", intro), oldSteps = $(".film-steps", intro), oldCta = $(".film-cta", intro), load = $(".film-load", intro), flat = $(".film-flat", sec);
